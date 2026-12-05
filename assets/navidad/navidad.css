@@ -1,0 +1,185 @@
+/* Tema Navidad 2026 — "Nochebuena en la aldea nevada".
+   Todo cuelga de html.navidad. Desactivar: quitar los 2 tags navidad.* de cada HTML. */
+@font-face{font-family:'Cinzel';font-weight:600;font-display:swap;src:url(../fonts/cinzel-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-weight:700;font-display:swap;src:url(../fonts/cinzel-latin-700-normal.woff2) format('woff2')}
+
+html.navidad{
+  --nv-rojo:#b3132b;--nv-rojo-2:#e23a52;--nv-rojo-3:#6e0a19;
+  --nv-pino:#1f6b3a;--nv-pino-2:#0f4426;--nv-pino-3:#08291a;
+  --nv-oro:#f2c14e;--nv-oro-2:#c98a14;--nv-vela:#ffd98a;
+  --nv-nieve:#f6f9ff;--nv-hielo:#cfe0ff;--nv-noche:#081230;--nv-noche-2:#10214a;
+  --bg:var(--nv-noche);--bg-elev:#0f1d44;--bg-elev-2:#152858;
+  --border:rgba(242,193,78,.26);--border-soft:rgba(207,224,255,.12);
+  --text:var(--nv-nieve);--text-dim:#d3dcf0;--text-mute:#a3b1d0;
+  --accent:var(--nv-oro);--accent-soft:rgba(242,193,78,.14);--ok:#5fd47e;
+  --header-bg:rgba(8,18,48,.88);
+  --display:'Cinzel',Georgia,serif;
+  --glass-fill:linear-gradient(170deg,rgba(21,40,88,.88),rgba(12,26,62,.92));
+  --glass-fill-strong:linear-gradient(170deg,rgba(26,48,104,.92),rgba(14,30,70,.95));
+  --glass-border:rgba(242,193,78,.28);--glass-border-hover:rgba(242,193,78,.7);
+  --glass-blur:none;--glass-blur-sm:none;
+  --iris-a:rgba(242,193,78,.4);--iris-b:rgba(226,58,82,.4);--iris-c:rgba(95,212,126,.35);
+  --nv-ease:cubic-bezier(.16,1,.3,1);
+  scrollbar-color:var(--nv-rojo) var(--nv-noche);
+  color-scheme:dark;
+}
+
+/* ---------- Mundo: cielo, luna, montañas, bosque y aldea ---------- */
+html.navidad body{background:var(--nv-noche)!important;color:var(--text);
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M2 2l8 21 3-8.5 8.5-3z' fill='%23f6f9ff' stroke='%23b3132b' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%23f2c14e'/%3E%3C/svg%3E") 2 2,auto}
+html.navidad :is(a,button,[role=button],summary,label,select){cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M13 2l3 7 7 .6-5.4 4.6 1.7 7.2L13 17.6l-6.3 3.8 1.7-7.2L3 9.6l7-.6z' fill='%23f2c14e' stroke='%236e0a19' stroke-width='1.3' stroke-linejoin='round'/%3E%3C/svg%3E") 13 13,pointer}
+html.navidad :is(.nebula,.nebula-mono,.grid-overlay,.depth-veil,.planet-parallax,.planet-parallax-2,.asteroid-parallax,.satellite-parallax,.planet404,.ambient,.cursor-glow,#cursor-glow){display:none!important}
+html.navidad .starfield{opacity:.55}
+
+#nv-world{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+  background:radial-gradient(70% 45% at 78% 8%,rgba(207,224,255,.16),transparent 70%),
+             radial-gradient(60% 40% at 15% 0%,rgba(95,212,126,.12),transparent 70%),
+             linear-gradient(180deg,#040a1e 0%,#081230 40%,#10214a 75%,#1a2f63 100%)}
+#nv-world svg{position:absolute;left:0;width:100%;display:block}
+#nv-world .nv-moon{position:absolute;top:7vh;right:9vw;width:min(15vw,150px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 38% 35%,#fffdf3,#f4ecd2 55%,#d9cfae);box-shadow:0 0 60px 18px rgba(255,246,214,.22),0 0 160px 60px rgba(207,224,255,.10)}
+#nv-world .nv-aurora{position:absolute;top:-10vh;left:-10vw;width:120vw;height:45vh;opacity:.35;filter:blur(40px);
+  background:linear-gradient(100deg,transparent 10%,rgba(95,212,126,.6) 30%,transparent 45%,rgba(120,180,255,.45) 60%,transparent 80%);animation:nv-aurora 22s ease-in-out infinite alternate}
+@keyframes nv-aurora{to{transform:translateX(6vw) skewX(-8deg)}}
+#nv-world .nv-l-far{bottom:0;height:46vh}
+#nv-world .nv-l-mid{bottom:0;height:34vh}
+#nv-world .nv-l-near{bottom:0;height:22vh}
+#nv-world .nv-win{animation:nv-flicker 4s infinite}
+#nv-world .nv-win:nth-of-type(3n){animation-delay:1.3s}
+#nv-world .nv-win:nth-of-type(4n){animation-delay:2.6s}
+@keyframes nv-flicker{0%,100%{opacity:1}47%{opacity:1}50%{opacity:.7}53%{opacity:1}}
+#nv-world .nv-twinkle{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:nv-tw 3s ease-in-out infinite}
+@keyframes nv-tw{50%{opacity:.15;transform:scale(.6)}}
+#nv-world .nv-sleigh{position:absolute;top:10vh;left:-30vw;width:min(34vw,300px);opacity:.85;animation:nv-sleigh 38s linear infinite 6s}
+@keyframes nv-sleigh{0%{transform:translate(0,0)}100%{transform:translate(170vw,-4vh)}}
+html.navidad :is(main,header,footer,section,.wrap,.container){position:relative;z-index:1}
+
+/* ---------- Tipografía ---------- */
+html.navidad :is(h1,h2,h3){font-family:var(--display)!important;letter-spacing:.01em;text-wrap:balance}
+html.navidad h1{text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 40px rgba(255,217,138,.18)}
+html.navidad :is(h1,h2) span{color:var(--nv-oro)!important;-webkit-text-fill-color:var(--nv-oro)!important;background:none!important}
+html.navidad h2{display:flex;align-items:center;gap:.5em}
+html.navidad .nv-holly{width:1.15em;height:1.15em;flex:none}
+html.navidad a{text-underline-offset:3px;text-decoration-color:rgba(242,193,78,.55)}
+html.navidad ::selection{background:var(--nv-rojo);color:#fff}
+html.navidad :is(input,textarea){caret-color:var(--nv-oro)}
+html.navidad :focus-visible{outline:2px solid var(--nv-oro)!important;outline-offset:3px}
+
+/* ---------- Header: guirnalda de pino, luces y adornos colgantes ---------- */
+html.navidad header{background:var(--header-bg)!important;backdrop-filter:none!important;border-bottom:0!important;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.nv-garland{position:absolute;left:0;right:0;bottom:-22px;height:30px;pointer-events:none;z-index:5}
+.nv-garland svg{width:100%;height:100%;display:block;overflow:visible}
+.nv-bulb{transform-box:fill-box;transform-origin:center top;animation:nv-blink 2.4s infinite var(--nv-ease)}
+.nv-bulb:nth-child(4n+2){animation-delay:.6s}.nv-bulb:nth-child(4n+3){animation-delay:1.2s}.nv-bulb:nth-child(4n){animation-delay:1.8s}
+@keyframes nv-blink{0%,100%{opacity:1;filter:drop-shadow(0 0 4px currentColor)}50%{opacity:.35;filter:none}}
+
+/* ---------- Hero ---------- */
+html.navidad .hero{position:relative}
+html.navidad .hero .eyebrow{background:rgba(179,19,43,.28)!important;border:1px solid rgba(242,193,78,.4)!important;color:var(--nv-vela)!important}
+html.navidad .hero .eyebrow .dot{background:var(--nv-oro)!important;box-shadow:0 0 10px var(--nv-oro)!important}
+.nv-scene{display:block;width:min(520px,100%);margin:28px auto 0;overflow:visible}
+.nv-scene .nv-tl{animation:nv-blink 2s infinite}
+.nv-scene .nv-tl:nth-of-type(2n){animation-delay:.7s}.nv-scene .nv-tl:nth-of-type(3n){animation-delay:1.4s}
+.nv-scene .nv-smoke{animation:nv-smoke 5s ease-out infinite;transform-box:fill-box}
+@keyframes nv-smoke{from{transform:translateY(0) scale(.6);opacity:.6}to{transform:translateY(-30px) scale(1.4);opacity:0}}
+
+.nv-countdown{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:22px 0 8px}
+.nv-countdown .nv-cd-t{width:100%;font:600 16px/1.2 var(--display);color:var(--nv-vela)}
+.nv-tag{position:relative;display:grid;place-items:center;min-width:72px;padding:16px 10px 10px;border-radius:6px 6px 12px 12px;
+  background:linear-gradient(170deg,var(--nv-rojo-2),var(--nv-rojo) 60%,var(--nv-rojo-3));color:#fff;
+  font:700 28px/1 var(--display);font-variant-numeric:tabular-nums;box-shadow:0 10px 22px -8px rgba(110,10,25,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.nv-tag::before{content:"";position:absolute;top:5px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--nv-noche);box-shadow:0 0 0 2px var(--nv-oro)}
+.nv-tag::after{content:"";position:absolute;inset:auto 0 -1px 0;height:6px;border-radius:0 0 12px 12px;background:repeating-linear-gradient(90deg,var(--nv-nieve) 0 6px,transparent 6px 12px);opacity:.5}
+.nv-tag small{display:block;margin-top:6px;font:500 12px/1 var(--body);color:#ffe3a6}
+.nv-ribbon{position:relative;z-index:2;max-width:1100px;margin:34px auto 6px;padding:14px 18px 16px;border-radius:16px;
+  background:linear-gradient(170deg,var(--nv-pino),var(--nv-pino-2));border:1px solid rgba(242,193,78,.35);box-shadow:0 16px 34px -18px rgba(0,0,0,.8)}
+.nv-ribbon .nv-countdown{margin:0;justify-content:center}
+.nv-ribbon .nv-countdown .nv-cd-t{text-align:center}
+.nv-ribbon .nv-tag{min-width:58px;font-size:20px}
+
+/* ---------- Secciones: nieve acumulada en el borde ---------- */
+html.navidad section.game,html.navidad section[id]{border-top:0!important}
+html.navidad section.game::before{content:"";position:absolute;left:0;right:0;top:-2px;height:18px;pointer-events:none;opacity:.9;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18' preserveAspectRatio='none'%3E%3Cpath d='M0 0h240v6c-10 0-12 6-22 6s-12-7-24-7-12 9-24 9-10-6-22-6-14 8-26 8-12-6-24-6-12 7-24 7-12-8-24-8-14 6-26 6S8 6 0 6z' fill='%23eaf1ff'/%3E%3C/svg%3E") top/240px 18px repeat-x}
+
+/* ---------- Tarjetas: papel de regalo con nieve y moño ---------- */
+html.navidad .card{position:relative;overflow:visible!important;border:1px solid var(--glass-border)!important;
+  background:var(--glass-fill)!important;backdrop-filter:none!important;
+  box-shadow:0 14px 30px -16px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.06)!important;
+  transition:transform .35s var(--nv-ease),border-color .35s,box-shadow .35s!important}
+html.navidad .card::before{content:"";position:absolute;left:-1px;right:-1px;top:-7px;height:14px;border-radius:12px 12px 0 0;pointer-events:none;z-index:2;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 8C6 2 14 1 22 4s12 6 20 4 12-7 22-6 14 7 24 6 14-6 24-4 8 3 8 3v7H0z' fill='%23f6f9ff'/%3E%3C/svg%3E") top/100% 100% no-repeat;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+html.navidad .card::after{content:"";position:absolute;top:-14px;right:14px;width:34px;height:26px;pointer-events:none;z-index:3;opacity:0;transform:translateY(6px) scale(.8);
+  transition:opacity .35s var(--nv-ease),transform .45s var(--nv-ease);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M17 13C10 2 1 3 3 10s9 5 14 3zM17 13c7-11 16-10 14-3s-9 5-14 3z' fill='%23e23a52' stroke='%236e0a19' stroke-width='1.2'/%3E%3Cpath d='M15 14l-5 11 4-2 2 3zM19 14l5 11-4-2-2 3z' fill='%23b3132b'/%3E%3Ccircle cx='17' cy='13' r='3.2' fill='%23f2c14e'/%3E%3C/svg%3E") center/contain no-repeat}
+html.navidad .card:hover{transform:translateY(-4px)!important;border-color:var(--nv-oro)!important;box-shadow:0 22px 40px -18px rgba(0,0,0,.85),0 0 0 1px rgba(242,193,78,.25),0 10px 40px -10px rgba(242,193,78,.25)!important}
+html.navidad .card:hover::after{opacity:1;transform:none}
+
+/* ---------- Botones ---------- */
+html.navidad :is(.btn,button[type=submit],.sug-send){border-radius:999px!important;font-weight:600;transition:transform .25s var(--nv-ease),box-shadow .25s,background-color .25s!important}
+html.navidad :is(.btn.primary,button[type=submit],.sug-send){background:linear-gradient(170deg,var(--nv-rojo-2),var(--nv-rojo) 70%)!important;color:#fff!important;border:1px solid rgba(255,217,138,.7)!important;
+  box-shadow:0 8px 18px -8px rgba(110,10,25,.9),inset 0 1px 0 rgba(255,255,255,.3)!important}
+html.navidad .btn:not(.primary){border:1px solid rgba(95,212,126,.55)!important;background:rgba(15,68,38,.6)!important;color:var(--nv-nieve)!important}
+html.navidad :is(.btn,button[type=submit],.sug-send):hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(242,193,78,.45),0 0 0 3px rgba(242,193,78,.18)!important}
+html.navidad :is(.btn,button[type=submit],.sug-send):active{transform:translateY(0) scale(.98)}
+html.navidad :is(button,.btn):disabled{opacity:.55;transform:none!important;filter:grayscale(.4)}
+.nv-ico{width:1.05em;height:1.05em;vertical-align:-.15em;margin-right:.4em}
+
+/* ---------- Formularios ---------- */
+html.navidad :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,select){background:rgba(6,14,38,.85)!important;border:1px solid rgba(242,193,78,.32)!important;color:var(--nv-nieve)!important;border-radius:10px!important}
+html.navidad :is(input,textarea,select):focus{border-color:var(--nv-oro)!important;box-shadow:0 0 0 3px rgba(242,193,78,.2)!important}
+html.navidad ::placeholder{color:#a3b1d0!important;opacity:1}
+html.navidad :is(input[type=checkbox],input[type=radio],input[type=range],progress){accent-color:var(--nv-rojo-2)}
+
+/* ---------- Navegación, modales, detalles ---------- */
+html.navidad #main-nav a{transition:color .2s}
+html.navidad #main-nav a:hover{color:var(--nv-oro)!important}
+html.navidad #main-nav a:hover::after{background:var(--nv-oro)!important}
+html.navidad :is(.nv-modal,[role=dialog]){animation:nv-pop .45s var(--nv-ease)}
+html.navidad :is(.nv-modal,[role=dialog]) > :not(script){border-color:rgba(242,193,78,.5)!important}
+@keyframes nv-pop{from{transform:translateY(12px) scale(.96);opacity:0}}
+html.navidad details>summary::marker{color:var(--nv-rojo-2)}
+html.navidad hr{border:0!important;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='18'%3E%3Cpath d='M0 9h22M38 9h22' stroke='%231f6b3a' stroke-width='2'/%3E%3Cpath d='M30 2l2 5 5 .5-4 3.5 1.2 5L30 13.3 25.8 16l1.2-5-4-3.5 5-.5z' fill='%23f2c14e'/%3E%3C/svg%3E") center/60px 18px repeat-x}
+html.navidad .scroll-progress .bar{background:repeating-linear-gradient(90deg,var(--nv-rojo-2) 0 14px,var(--nv-nieve) 14px 28px)!important}
+
+/* ---------- Footer ---------- */
+html.navidad footer{background:linear-gradient(180deg,rgba(8,41,26,.0),rgba(8,41,26,.9) 40%)!important;border-top:0!important;padding-top:60px!important}
+html.navidad footer::before{content:"";position:absolute;left:0;right:0;top:0;height:46px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46V30l10-12 10 12 8-18 8 18 12-26 12 26 8-14 8 14 10-20 10 20 14-28 14 28 6-10 6 10 12-22 12 22 8-16 8 16 14-26 14 26 10-14 10 14 12-24 12 24 8-12 8 12 12-20 12 20 10-30 10 30 8-14 8 14 14-24 14 24 10-16 10 16 v16z' fill='%23082a1a'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
+.nv-footer-msg{width:100%;text-align:center;font:600 16px/1.4 var(--display);color:var(--nv-vela);margin:14px 0 4px;letter-spacing:.04em}
+
+/* ---------- Scrollbar ---------- */
+html.navidad ::-webkit-scrollbar{width:12px;height:12px}
+html.navidad ::-webkit-scrollbar-track{background:var(--nv-noche)}
+html.navidad ::-webkit-scrollbar-thumb{background:repeating-linear-gradient(45deg,var(--nv-rojo) 0 8px,var(--nv-nieve) 8px 16px);border-radius:8px;border:2px solid var(--nv-noche)}
+
+/* ---------- Nieve, chispas, loader, música ---------- */
+#nv-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9990}
+#nv-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--nv-noche);transition:opacity .6s var(--nv-ease);pointer-events:none}
+#nv-loader svg{width:84px;animation:nv-spin 2.4s var(--nv-ease) infinite}
+#nv-loader.out{opacity:0}
+@keyframes nv-spin{to{transform:rotate(360deg)}}
+#nv-music{position:fixed;left:16px;bottom:16px;z-index:9995;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;
+  background:rgba(8,18,48,.92);border:1px solid rgba(242,193,78,.5);color:var(--nv-nieve);font:600 13px/1 var(--body);box-shadow:0 10px 24px -10px rgba(0,0,0,.8);transition:background .25s}
+#nv-music svg{width:18px;height:18px}
+#nv-music[aria-pressed=true]{background:var(--nv-rojo)}
+#nv-music:hover{border-color:var(--nv-oro)}
+
+/* ---------- Otros temas desactivados durante las fiestas ---------- */
+html.navidad :is(#theme-cycle,.theme-cycle,.tm-ctl,.tm-mute,.tm-toast,.mx-rain,.px-cv,.df-sky,.df-fx,.df-bird){display:none!important}
+
+/* ---------- 404 ---------- */
+html.navidad .code404{display:flex!important;align-items:center;justify-content:center;gap:.1em}
+.nv-404tree{width:.9em;height:1em;display:inline-block}
+
+@media (max-width:600px){
+  .nv-tag{min-width:58px;font-size:22px;padding:14px 8px 9px}
+  .nv-countdown{gap:8px}
+  #nv-music span{display:none}
+  #nv-world .nv-moon{width:22vw;top:9vh}
+}
+@media (prefers-reduced-motion:reduce){
+  html.navidad *,html.navidad *::before,html.navidad *::after{animation:none!important;transition:none!important}
+  #nv-snow,#nv-world .nv-sleigh{display:none!important}
+}
