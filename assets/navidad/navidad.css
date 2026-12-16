@@ -183,3 +183,7 @@ html.navidad .code404{display:flex!important;align-items:center;justify-content:
   html.navidad *,html.navidad *::before,html.navidad *::after{animation:none!important;transition:none!important}
   #nv-snow,#nv-world .nv-sleigh{display:none!important}
 }
+
+/* fútbol 3D: el canvas WebGL debe pintarse por encima del mundo navideño (#nv-world, z-index 0) */
+html.navidad canvas#c{position:fixed;inset:0;z-index:1}
+html.navidad #nv-world{display:none}

@@ -28,6 +28,7 @@ import { InventoryUI } from './ui/inventoryui.js';
 import { toolOf, nameOf, foodOf, armorOf } from './items/items.js';
 import { mineInfo, dropFor, wear, cropExtras } from './player/tools.js';
 import { TouchControls, wantsTouch } from './player/touch.js';
+import { Online, ONLINE_SEED, NICK_KEY, DEFAULT_SERVER, cleanNick } from './net/online.js';
 import { SaveStore, diffWorld, applyRuns, mergePending, packInventory, unpackInventory } from './save/save.js';
 import { TIERS, pickTier, FpsGovernor } from './perf.js';
 import { itemDef, I } from './items/items.js';
@@ -64,11 +65,12 @@ try {
 
 const params = new URLSearchParams(location.search);
 const showcase = params.get('mode') === 'creative';
-const noSave = params.get('save') === '0';
+const online = params.get('online') === '1';   // servidor comunitario: mismo mundo para todos, sin guardado local
+const noSave = params.get('save') === '0' || online;
 // Qué mundo se abre: ?seed= (lo pone la web o un enlace compartido) manda; si no, el mundo que ya se guardó en este
 // navegador; y si no hay ninguno, uno NUEVO al azar. El mundo "actual" se recuerda recién cuando se guarda por primera vez.
 const PTR_KEY = 'leianet.network.world';
-const explicitSeed = (params.get('seed') || '').trim();
+const explicitSeed = online ? ONLINE_SEED : (params.get('seed') || '').trim();
 function randomSeedText() {
   const a = new Uint32Array(2);
   (window.crypto || { getRandomValues: (x) => x.map(() => Math.random() * 4294967296) }).getRandomValues(a);
@@ -109,6 +111,20 @@ const handBatch = new Batch(640);
 const entBatch = new Batch(8000);
 const crackBatch = new Batch(64);
 let state = 'loading'; // loading | playing | dead
+const net = online ? new Online({ world, player, nick: localStorage.getItem(NICK_KEY), url: params.get('server') || DEFAULT_SERVER, tntFlash: B.TNT_FLASH, toast: (m) => toast(m), isLocked: () => input.locked,
+  openChat: () => { menuOpen = true; input.unlock(); }, closeChat: () => { menuOpen = false; input.lock(); } }) : null;
+{ // nickname + entrar/salir del online (menú de pausa)
+  const ni = $('nick'), bo = $('btn-online');
+  ni.value = cleanNick(localStorage.getItem(NICK_KEY)) || (online ? 'Steve' : '');
+  bo.textContent = online ? 'Salir del online' : 'Jugar online 24/7';
+  bo.onclick = () => {
+    const n = cleanNick(ni.value);
+    if (!online && !n) { ni.focus(); toast('Elegí un nickname para entrar'); return; }
+    if (n) localStorage.setItem(NICK_KEY, n);
+    location.search = online ? '' : '?online=1';
+  };
+  if (online) ni.disabled = true;
+}
 let menuOpen = false;
 
 let started = false;
@@ -939,6 +955,7 @@ function frame(now) {
     }
     entBatch.reset(); crackBatch.reset();
     particles.draw(entBatch); mobs.draw(entBatch);
+    if (net) { net.draw(entBatch, dt); if (state === 'playing') net.update(now); }
     if (state === 'playing' && !(world.getBlock(Math.floor(eye[0]), Math.floor(eye[1]), Math.floor(eye[2])) === B.WATER)) weather.draw(entBatch, world, eye, player.yaw, TIERS[tierIdx].particles);
     handBatch.reset();
     if (state === 'playing' && !menuOpen && input.locked) { const hs = inventory.selectedStack; hand.draw(handBatch, eye, player.yaw, player.pitch, hs ? hs.id : 0); }
@@ -960,6 +977,7 @@ function frame(now) {
       }
     );
 
+    if (net) net.labels(eye, player.yaw, player.pitch, fovCur, canvas.clientWidth / canvas.clientHeight);
     hurtFlash = Math.max(0, hurtFlash - dt);
     { const ho = hurtFlash > 0 ? String(Math.min(0.55, hurtFlash).toFixed(2)) : '0'; if (ho !== hurtOp) { hurtOp = ho; $('hurt').style.opacity = ho; } }
 
