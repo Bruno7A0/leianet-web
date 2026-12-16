@@ -65,7 +65,7 @@ try {
 
 const params = new URLSearchParams(location.search);
 const showcase = params.get('mode') === 'creative';
-const online = params.get('online') === '1';   // servidor comunitario: mismo mundo para todos, sin guardado local
+const online = params.get('offline') !== '1';   // servidor comunitario (por defecto): mismo mundo para todos, sin guardado local
 const noSave = params.get('save') === '0' || online;
 // Qué mundo se abre: ?seed= (lo pone la web o un enlace compartido) manda; si no, el mundo que ya se guardó en este
 // navegador; y si no hay ninguno, uno NUEVO al azar. El mundo "actual" se recuerda recién cuando se guarda por primera vez.
@@ -113,20 +113,13 @@ const crackBatch = new Batch(64);
 let state = 'loading'; // loading | playing | dead
 const net = online ? new Online({ world, player, nick: localStorage.getItem(NICK_KEY), url: params.get('server') || DEFAULT_SERVER, tntFlash: B.TNT_FLASH, toast: (m) => toast(m), isLocked: () => input.locked,
   openChat: () => { menuOpen = true; input.unlock(); }, closeChat: () => { menuOpen = false; input.lock(); } }) : null;
-{ // nickname + entrar/salir del online (menú de pausa)
-  const ni = $('nick'), bo = $('btn-online');
-  ni.value = cleanNick(localStorage.getItem(NICK_KEY)) || (online ? 'Steve' : '');
-  bo.textContent = online ? 'Salir (jugar offline)' : 'Entrar al online 24/7';
-  $('mode-tag').textContent = online ? 'Modo ONLINE · servidor comunitario (sin guardado local)' : 'Modo OFFLINE · un jugador. Para el servidor comunitario poné un nickname:';
-  ni.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') bo.click(); }); // escribir no dispara atajos del juego
-  bo.onclick = () => {
-    const n = cleanNick(ni.value);
-    if (!online && !n) { ni.focus(); toast('Elegí un nickname para entrar'); return; }
-    if (n) localStorage.setItem(NICK_KEY, n);
-    location.search = online ? '' : '?online=1';
-  };
-  if (online) ni.disabled = true;
-}
+const ni = $('nick');
+if (online) { // The Network abre siempre en el servidor comunitario; ?offline=1 queda solo para desarrollo
+  ni.value = cleanNick(localStorage.getItem(NICK_KEY));
+  $('mode-tag').textContent = 'Servidor comunitario 24/7 · elegí tu nickname';
+  $('btn-online').remove(); $('btn-wipe').style.display = 'none';
+  ni.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') ni.blur(); }); // escribir no dispara atajos
+} else { $('online-box').remove(); $('mode-tag').remove(); }
 let menuOpen = false;
 
 let started = false;
@@ -135,6 +128,7 @@ const input = new Input(canvas, (locked) => {
     sound.start();
     if (!started) {
       started = true;
+      if (net) { const n = cleanNick(ni.value); localStorage.setItem(NICK_KEY, n); ni.disabled = true; net.start(n); }
       const sp = $('splash'); sp.classList.add('show');
       if (!creative) setTimeout(() => toast('Empezás sin nada: rompé un árbol con el clic izquierdo'), 2600);
     }
@@ -559,6 +553,7 @@ overlay.addEventListener('click', (e) => {
   if (b && b.id !== 'resume') return;       // los demás botones hacen lo suyo
   if (e.target.closest('.keys, .chips, #online-box')) return;   // tocar el nickname no reanuda la partida
   if (isPortrait() || ghostClick()) return;
+  if (net && !started && !cleanNick(ni.value)) { ni.focus(); toast('Elegí un nickname para entrar'); return; }
   touchFullscreen();
   input.lock();
 });

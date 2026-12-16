@@ -17,7 +17,6 @@ export class Online {
     this._patchWorld(tntFlash);
     this._ui();
     this._chatKeys();
-    this._connect();
   }
 
   _patchWorld(tntFlash) {
@@ -54,7 +53,7 @@ export class Online {
       '#nt-in{display:none;width:100%;box-sizing:border-box;margin-top:4px;padding:7px 9px;font:inherit;color:#fff;background:rgba(0,0,0,.7);border:1px solid #889;border-radius:5px;pointer-events:auto}#nt-chat.open #nt-in{display:block}' +
       '#nt-labels div{position:absolute;transform:translate(-50%,-100%);font:600 14px/1 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.5);padding:3px 7px;border-radius:5px;white-space:nowrap}';
     document.head.appendChild(css);
-    this.badge = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'nt-online', textContent: '… conectando' }));
+    this.badge = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'nt-online', textContent: '' }));
     this.layer = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'nt-labels' }));
     this.badge.style.top = '52px';
     const box = document.body.appendChild(Object.assign(document.createElement('div'), { id: 'nt-chat' }));
@@ -86,6 +85,9 @@ export class Online {
     while (this.log.children.length > 8) this.log.firstChild.remove();
     setTimeout(() => d.classList.add('old'), 9000);
   }
+
+  // Se conecta recién al darle "Jugar", con el nickname elegido.
+  start(nick) { this.nick = cleanNick(nick) || this.nick; this._connect(); }
 
   _setBadge() { this.badge.textContent = this.ws && this.ws.readyState === 1 ? `● ${this.count} online · ${this.nick}` : '○ sin conexión, reintentando…'; }
 
