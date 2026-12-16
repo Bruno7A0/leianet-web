@@ -116,7 +116,9 @@ const net = online ? new Online({ world, player, nick: localStorage.getItem(NICK
 { // nickname + entrar/salir del online (menú de pausa)
   const ni = $('nick'), bo = $('btn-online');
   ni.value = cleanNick(localStorage.getItem(NICK_KEY)) || (online ? 'Steve' : '');
-  bo.textContent = online ? 'Salir del online' : 'Jugar online 24/7';
+  bo.textContent = online ? 'Salir (jugar offline)' : 'Entrar al online 24/7';
+  $('mode-tag').textContent = online ? 'Modo ONLINE · servidor comunitario (sin guardado local)' : 'Modo OFFLINE · un jugador. Para el servidor comunitario poné un nickname:';
+  ni.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') bo.click(); }); // escribir no dispara atajos del juego
   bo.onclick = () => {
     const n = cleanNick(ni.value);
     if (!online && !n) { ni.focus(); toast('Elegí un nickname para entrar'); return; }
@@ -555,7 +557,7 @@ function updatePause() {
 overlay.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (b && b.id !== 'resume') return;       // los demás botones hacen lo suyo
-  if (e.target.closest('.keys, .chips')) return;
+  if (e.target.closest('.keys, .chips, #online-box')) return;   // tocar el nickname no reanuda la partida
   if (isPortrait() || ghostClick()) return;
   touchFullscreen();
   input.lock();
