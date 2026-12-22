@@ -1,6 +1,7 @@
 ## 2026-12-22 · Navidad 2.0 y evento del 25
 - **Aldea 3D** (`assets/navidad/escena.js`, three.js r128): plaza con casas, iglesia, bosque y montañas en 360°. La cámara gira con el mouse (y arrastrando) y recorre la plaza al bajar la página y el botón "Recorrer la aldea" la deja libre (rueda o pellizco para acercar, flechas, Escape para salir).
 - **Border collies** (`perros.js`, `perro.glb`): quince en PC y ocho en celular, con esqueleto, pelo por capas y diecinueve animaciones; algunos con buzo tejido, bufanda, gorro o cuernitos. Cada uno decide solo qué hacer.
+- **Coro** (`coro.js`): al tocar la estrella del árbol los perros se ponen en fila y ladran Jingle Bells (dominio público) con acompañamiento propio.
 - **Acariciar**: al pasar el mouse (o tocar) un perro se sienta, mira y aparece el botón; al tocarlo ladra y se deja acariciar.
 - **Abrir con doble clic**: el navegador bloquea los modelos en `file://`; para eso está `assets/navidad/local.js` (lo genera `arte-navidad/local.py`, no se publica).
 - **Detector de rendimiento**: la aldea espera a que termine de medir, y su resultado automático ya no la apaga; el botón del rayo la apaga y la prende.

@@ -176,6 +176,8 @@ window.NVEscena = async function (mundo, base) {
     function colgar(hueso, x, y, z, giro, e, m) { m.position.set(x, y, z); m.rotation.z = giro; m.scale.setScalar(e); p.obj.add(m); m.updateMatrixWorld(true); p.obj.getObjectByName(hueso).attach(m); } // se acomoda en reposo y después sigue al hueso
     if (o.gorro) colgar('cabeza', .415, .745, 0, .16, 1.08, o.gorro === 'reno' ? cuernos() : gorro(o.gorro));
     if (o.ropa && o.ropa[0] === 2) colgar('pecho', .352, .455, .045, .10, 1, puntas(o.ropa));
+    // boca y cabeza se mueven con cada nota del coro, girando sobre el eje que cruza la cabeza de lado a lado
+    ['boca', 'cabeza'].forEach(function (n) { var h = p.obj.getObjectByName(n); p[n] = { h: h, base: h.quaternion.clone(), eje: new T.Vector3(0, 0, -1).applyQuaternion(h.getWorldQuaternion(new T.Quaternion()).invert()) }; });
     p.hacer(p.cola[0] ? p.cola[0].a : 'quieta'); p.paso(rz() * 3, 5, pelo); perros.push(p); return p;
   }
   var RO = [.55, .012, .028], VE = [.012, .20, .065], CR = [.80, .74, .62], AZ = [.020, .060, .26], OR = [.75, .40, .05];
@@ -233,10 +235,10 @@ window.NVEscena = async function (mundo, base) {
   }
   function siguiente(p) {
     if (!p.cola.length) p.cola = planear(p);
-    var n = p.cola[0], va = n.a === 'ir' || n.a === 'mirar' || n.a === 'colita';
+    var n = p.cola[0], va = n.a === 'ir' || n.a === 'mirar' || n.a === 'colita' || n.a === 'puesto';
     if (va && ECHADO[p.clip]) n = { a: 'quieta', t: .9 }; else p.cola.shift(); // primero se para, después camina
     n = p.ahora = Object.assign({ ya: 0 }, n); p.eco = 0; if (n.al) n.al();
-    if (n.a !== 'ir' && n.a !== 'mirar' && n.a !== 'colita') poner(p, n.a);
+    if (n.a !== 'ir' && n.a !== 'mirar' && n.a !== 'colita' && n.a !== 'puesto') poner(p, n.a === 'cantar' ? 'atenta' : n.a);
     if (n.a === 'ladrar' || n.a === 'aullar') perros.forEach(function (q) { // a veces otras le contestan
       if (q === p || q === atendida || !q.ahora || Math.hypot(q.x - p.x, q.z - p.z) > 7 || rz() > (n.a === 'aullar' ? .6 : .35)) return;
       var sentada = ECHADO[q.clip] === .55, c = n.a === 'aullar' && sentada ? { a: 'aullar', t: 3 } : { a: sentada ? 'contesta' : 'ladrar', t: 1.5 };
@@ -253,6 +255,9 @@ window.NVEscena = async function (mundo, base) {
     var n = p.ahora, vel = 0, listo; n.ya += dt; listo = n.ya >= n.t || (n.hasta && n.hasta());
     if (n.a === 'mirar') {
       var g = dif(hacia(p, n.a_), p.rumbo); if (Math.abs(g) < .12) listo = true; else { p.rumbo += Math.sign(g) * Math.min(Math.abs(g), (p === atendida ? 3.4 : 1.7) * dt); poner(p, 'caminar'); p.acc.caminar.timeScale = .9; }
+    } else if (n.a === 'puesto') { // último pasito hasta su lugar exacto en la fila
+      var gp = dif(hacia(p, cam.position), p.rumbo), qx = n.x - p.x, qz = n.z - p.z, ql = Math.hypot(qx, qz), av = Math.min(ql, 1.1 * dt); if (ql > .001) { p.x += qx / ql * av; p.z += qz / ql * av; }
+      p.rumbo += Math.sign(gp) * Math.min(Math.abs(gp), 3 * dt); poner(p, 'caminar'); p.acc.caminar.timeScale = 1; listo = listo || ql < .02 && Math.abs(gp) < .06;
     } else if (n.a === 'colita') { // se persigue la cola
       p.rumbo += 4.6 * dt; vel = .35; poner(p, 'trotar'); p.acc.trotar.timeScale = .9;
     } else if (n.a === 'ir') {
@@ -265,7 +270,7 @@ window.NVEscena = async function (mundo, base) {
       }
       var l = Math.hypot(mx_, mz_) || 1; mx_ /= l; mz_ /= l;
       perros.forEach(function (q) { // esquiva a las demás por el costado
-        var dx = p.x - q.x, dz = p.z - q.z, d = Math.hypot(dx, dz); if (q === p || d > 2.1 || d < .01) return;
+        var dx = p.x - q.x, dz = p.z - q.z, d = Math.hypot(dx, dz); if (q === p || d > 2.1 || d < .01 || (coro && falta < 2.4)) return;
         var e = (2.1 - d) / 1.1, lado = mx_ * dz - mz_ * dx > 0 ? 1 : -1; mx_ += dx / d * e * .7 - mz_ * lado * e * .8; mz_ += dz / d * e * .7 + mx_ * lado * e * .8;
       });
       var v = dif(Math.atan2(-mz_, mx_), p.rumbo); p.rumbo += Math.sign(v) * Math.min(Math.abs(v), ({ galopar: 3.2, trotar: 2.6 }[n.modo] || 1.8) * dt);
@@ -278,7 +283,7 @@ window.NVEscena = async function (mundo, base) {
     }
     if (p.v > .01) {
       p.x += Math.cos(p.rumbo) * p.v * p.s * dt; p.z -= Math.sin(p.rumbo) * p.v * p.s * dt;
-      perros.forEach(function (q) { var dx = p.x - q.x, dz = p.z - q.z, d = Math.hypot(dx, dz); if (q !== p && d < 1.05 && d > .01) { var e = (1.05 - d) * Math.min(1, dt * 6); p.x += dx / d * e; p.z += dz / d * e; } });
+      perros.forEach(function (q) { var dx = p.x - q.x, dz = p.z - q.z, d = Math.hypot(dx, dz); if (q !== p && !coro && d < 1.05 && d > .01) { var e = (1.05 - d) * Math.min(1, dt * 6); p.x += dx / d * e; p.z += dz / d * e; } });
       var ra = Math.hypot(p.x, p.z), rb = Math.min(10.8, Math.max(4.55, ra)); p.x *= rb / ra; p.z *= rb / ra;
     }
     if (n.a === 'ladrar' || n.a === 'contesta') { var golpes = Math.floor((n.ya + 1.23) / 1.5) + Math.floor((n.ya + .81) / 1.5); if (golpes > p.eco && n.ya < n.t) { p.eco = golpes; ladrido(p); } }
@@ -288,7 +293,14 @@ window.NVEscena = async function (mundo, base) {
     D.duermen.forEach(function (c) { var d = Math.hypot(c[0] - p.x, c[2] - p.z); if (d < 1) y = Math.max(y, c[1] - Math.max(0, d - .6) * .1); }); // el alto de la manta
     p.g.position.set(p.x, y, p.z); p.g.rotation.set(0, p.rumbo, Math.atan2(y1 - y0, .56), 'YZX'); p.sombra.scale.set(1.28, .62 + p.bajo * .5, 1);
     V.set(p.x, y + .5, p.z).project(cam); p.g.visible = V.z < 1 && Math.abs(V.x) < 1.5 && Math.abs(V.y) < 1.7; // las que no se ven no gastan placa
+    p.boca.h.quaternion.copy(p.boca.base); p.cabeza.h.quaternion.copy(p.cabeza.base); // three no reescribe un hueso cuyo valor no cambió
     p.paso(dt, Math.hypot(p.x - cam.position.x, p.z - cam.position.z), pelo);
+    p.boca.base.copy(p.boca.h.quaternion); p.cabeza.base.copy(p.cabeza.h.quaternion);
+    if (coro && n.a === 'cantar') {
+      var voz = p.voz && coro.t < p.voz.t + p.voz.d + .12 ? Math.min(1, (coro.t - p.voz.t) / .035) * Math.min(1, Math.max(0, (p.voz.t + p.voz.d + .12 - coro.t) / .12)) : 0, vaiven = coro.son ? Math.sin((coro.t - coro.son.ini) / coro.son.pulso * Math.PI) : 0;
+      p.boca.h.quaternion.multiply(Q.setFromAxisAngle(p.boca.eje, .55 * voz)); p.cabeza.h.quaternion.multiply(Q.setFromAxisAngle(p.cabeza.eje, -.30 * voz));
+      p.g.rotation.x += vaiven * .055; p.g.position.y += voz * .035;
+    }
   }
   // Pasar el mouse por una perra (o tocarla): se sienta, te mira y aparece "Acariciar"
   var atendida = null, soltarla = 0, encima = null, desde = 0, mimo = 0;
@@ -305,6 +317,7 @@ window.NVEscena = async function (mundo, base) {
     return mejor;
   }
   function atender(p, seg) {
+    if (coro) return;
     soltarla = seg ? tiempo.value + seg : Infinity; if (atendida === p) return;
     atendida = p; mimo = 0; p.ahora = null;
     var sentada = ECHADO[p.clip] === .55 && Math.abs(dif(hacia(p, cam.position), p.rumbo)) < .5;
@@ -329,6 +342,49 @@ window.NVEscena = async function (mundo, base) {
     if (pausa || e.target.closest(LIBRE) || movido > 8) return; var p = bajo(e.clientX, e.clientY); if (!p) return;
     if (p === atendida && p.clip === 'atenta') acariciar(); else atender(p, 7);
   });
+  // ---------- Coro: tocar la estrella los pone en fila a cantar ----------
+  var coro = null, Q = new T.Quaternion(), bEstrella = document.createElement('button');
+  bEstrella.id = 'nv-estrella'; bEstrella.type = 'button'; bEstrella.setAttribute('aria-label', 'Que canten los perros'); document.body.appendChild(bEstrella);
+  bEstrella.addEventListener('click', function () { if (coro) callar(); else cantar(); });
+  function cantar() {
+    var AC = window.AudioContext || window.webkitAudioContext, yo = coro = { ctx: null, son: null, t: 0, volver: !paseo, desde: tiempo.value };
+    try { yo.ctx = new AC(); yo.ctx.resume(); } catch (e) {} // hay que abrirlo dentro del clic
+    yo.audio = yo.ctx ? gltf('../ladrido.mp3').then(function (b) { return yo.ctx.decodeAudioData(b); }).catch(function () { return null; }) : Promise.resolve(null);
+    yo.audio.then(function (b) { yo.ladrido = b; yo.cargado = true; });
+    var m = document.getElementById('nv-music'); if (m && m.getAttribute('aria-pressed') === 'true') { yo.musica = m; m.click(); }
+    atendida = encima = null; if (!paseo) recorrer(true); dist = 1; alza = 0; vGiro = 0;
+    root.classList.add('nv-coro');
+    // la fila va delante del árbol, mirando a la cámara; si la pantalla es angosta se arman varias
+    var a = giro0 + giro + scrollGiro, fx = Math.cos(a), fz = Math.sin(a), lx = -fz, lz = fx, vert = W / H < .9, r = vert ? 12.4 : 11.2, tg = Math.tan((vert ? 60 : 57) * Math.PI / 360) * W / H, quedan = perros.slice(), fila = 0;
+    while (quedan.length) {
+      var h = 5.15 + fila * 1.25, ancho = 1.84 * tg * (r - h - .3), sep = Math.min(.80, Math.max(.58, ancho / quedan.length)), caben = Math.max(2, Math.floor(ancho / sep + .01)), tanda = quedan.splice(0, Math.min(caben, quedan.length));
+      tanda.sort(function (p, q) { return p.x * lx + p.z * lz - q.x * lx - q.z * lz; }).forEach(function (p, i) {
+        var o = (i - (tanda.length - 1) / 2) * sep, l = { x: fx * h + lx * o, z: fz * h + lz * o };
+        p.ahora = null; p.tocada = false; p.voz = null; p.lugar = i; p.cola = [Object.assign(ir(l, 'galopar'), { t: 7 }), { // si otra le tapa el paso, a los 7 s va derecho
+           a: 'puesto', x: l.x, z: l.z, t: 5 }, { a: 'cantar', t: 1e9, hasta: function () { return coro !== yo; } }];
+      }); fila++;
+    }
+  }
+  function callar() {
+    var c0 = coro; if (!c0) return; coro = null; root.classList.remove('nv-coro'); if (c0.ctx) c0.ctx.close();
+    perros.forEach(function (p) { p.voz = null; p.ahora = null; p.cola = [{ a: rz() < .5 ? 'sentada' : 'sacudirse', t: 1.5 }]; });
+    if (c0.musica) c0.musica.click(); if (c0.volver && paseo) recorrer(false);
+  }
+  function dirigir() {
+    V.set(0, 7.45, 0).project(cam); var ex = (V.x * .5 + .5) * W, ey = (.5 - V.y * .5) * H, tam = Math.max(48, H * .085);
+    bEstrella.hidden = pausa || ey < -10 || (!paseo && scrollY > H * (celu ? 3 : .8)); bEstrella.style.cssText = 'left:' + (ex - tam / 2) + 'px;top:' + (ey - tam / 2) + 'px;width:' + tam + 'px;height:' + tam + 'px';
+    gran.estrella.scale.setScalar(1 + (coro && coro.son ? .22 * Math.pow(1 - ((coro.t - coro.son.ini) / coro.son.pulso % 1 + 1) % 1, 2) : bEstrella.matches(':hover') ? .18 : 0));
+    if (!coro) return;
+    if (!coro.son) {
+      var listos = perros.every(function (p) { return p.ahora && p.ahora.a === 'cantar'; });
+      if (!coro.cargado || !(listos || tiempo.value - coro.desde > 11)) return;
+      coro.reloj = coro.ctx && coro.ctx.state === 'running' ? function (x) { return x.currentTime; } : function () { return performance.now() / 1000; };
+      coro.son = window.NVCoro(coro.ctx, coro.ladrido, coro.reloj(coro.ctx) + .25); coro.i = 0;
+    }
+    coro.t = coro.reloj(coro.ctx); var N = coro.son.notas;
+    for (; coro.i < N.length && N[coro.i].t <= coro.t; coro.i++) { var n = N[coro.i]; perros.forEach(function (p) { if (n.todos || p.lugar % 5 === n.grado) p.voz = n; }); }
+    if (coro.t > coro.son.fin) callar();
+  }
   function mimar() { // el botón y la mano siguen a la cabeza
     if (encima && tiempo.value - desde > .14) atender(encima);
     if (atendida && tiempo.value > soltarla) { atendida = null; }
@@ -379,6 +435,7 @@ window.NVEscena = async function (mundo, base) {
     e.preventDefault();
   });
   function recorrer(si) {
+    if (!si && coro) { coro.volver = false; paseo = false; callar(); }
     paseo = si; root.classList.toggle('nv-paseo', si); if (!si) { dist = 1; alza = 0; }
     document.dispatchEvent(new CustomEvent('nv-paseo', { detail: si }));
   }
@@ -391,7 +448,7 @@ window.NVEscena = async function (mundo, base) {
     scrollGiro += (meta - scrollGiro) * Math.min(1, dt * 3); mezcla += ((paseo ? 1 : 0) - mezcla) * Math.min(1, dt * 3.2);
     if (!dedos.size) { giro += vGiro; vGiro *= Math.pow(.04, dt); if (!paseo) alza *= Math.pow(.5, dt); }
     var fuerza = paseo ? .35 : 1 - .75 * Math.min(1, scrollY / H); // manda arriba de todo; al leer apenas acompaña
-    if (!atendida) { smx += (mx * fuerza - smx) * Math.min(1, dt * 3); smy += (my * fuerza - smy) * Math.min(1, dt * 3); } // con una perra atendida la cámara espera
+    if (coro) { smx *= Math.pow(.05, dt); smy *= Math.pow(.05, dt); } else if (!atendida) { smx += (mx * fuerza - smx) * Math.min(1, dt * 3); smy += (my * fuerza - smy) * Math.min(1, dt * 3); } // con una perra atendida la cámara espera
     var vert = W / H < .9, a = giro0 + giro + scrollGiro + smx * 2.5 + Math.sin(tiempo.value * .07) * .035, r = ((vert ? 12.4 : 11.2) + (1 - mezcla) * 1.5) * dist, h = 3.05 + alza * 6 + smy * 2.6 + mezcla * .25;
     var bajo = Math.min(1, scrollY / (H * 1.5)) * (1 - mezcla); h += bajo * 1.1;
     var x = Math.cos(a) * r, z = Math.sin(a) * r; cam.position.set(x, Math.max(h, piso(x, z) + .6), z);
@@ -419,17 +476,17 @@ window.NVEscena = async function (mundo, base) {
   mundo.querySelector('.nv-aldea').after(c);
   var antes = 0, lento = 0, trabado = 0, pausa = false, cuadros = 0, t0 = 0, vivo = true;
   function apagar() { // vuelve a la imagen fija
-    vivo = false; bMimo.remove(); mano.remove(); if (paseo) recorrer(false); c.remove(); root.classList.remove('nv-3d'); dispatchEvent(new Event('resize'));
+    vivo = false; callar(); bEstrella.remove(); bMimo.remove(); mano.remove(); if (paseo) recorrer(false); c.remove(); root.classList.remove('nv-3d'); dispatchEvent(new Event('resize'));
     document.querySelectorAll('#nv-recorrer,.nv-btn-aldea').forEach(function (b) { b.remove(); });
   }
   c.addEventListener('webglcontextlost', apagar);
   addEventListener('perftier:change', function (e) { // el rayo del menú la apaga y la vuelve a prender
-    if (!vivo || e.detail.reason !== 'manual') return;
+    if (!vivo || e.detail.reason !== 'manual') return; callar();
     pausa = e.detail.tier !== 'full'; if (pausa && paseo) recorrer(false);
-    c.style.display = pausa ? 'none' : ''; bMimo.hidden = mano.hidden = true; atendida = encima = null; root.classList.toggle('nv-3d', !pausa); dispatchEvent(new Event('resize'));
+    c.style.display = pausa ? 'none' : ''; bMimo.hidden = mano.hidden = bEstrella.hidden = true; atendida = encima = null; root.classList.toggle('nv-3d', !pausa); dispatchEvent(new Event('resize'));
   });
   function dibujar(dt) {
-    tiempo.value += dt; camara(dt); perros.forEach(function (p) { mover(p, dt); }); mimar(); volar(tiempo.value); tiro.forEach(function (p) { p.paso(dt * 1.2, 60, 5); });
+    tiempo.value += dt; camara(dt); perros.forEach(function (p) { mover(p, dt); }); dirigir(); mimar(); volar(tiempo.value); tiro.forEach(function (p) { p.paso(dt * 1.2, 60, 5); });
     gran.estrella.rotation.y = tiempo.value * .35;
     regalos.forEach(function (g) { var s = tiempo.value - g.t, k = s < 1.1 ? Math.exp(-s * 2.6) : 0; g.g.position.y = g.y + Math.abs(Math.sin(s * 8)) * k * .9; g.g.rotation.y = k * Math.sin(s * 9) * .5; g.g.scale.set(1 + k * .10 * Math.cos(s * 16), 1 - k * .16 * Math.cos(s * 16), 1 + k * .10 * Math.cos(s * 16)); });
     ponerRegalos(); R.render(E, cam);
@@ -442,5 +499,5 @@ window.NVEscena = async function (mundo, base) {
     // si la placa no llega, primero baja la resolución y el pelo
     if (scrollY <= H) { if (!t0) { t0 = t; cuadros = 0; } cuadros++; if (t - t0 > 2500) { var fps = cuadros * 1000 / (t - t0); t0 = 0; if (fps < 38 && calidad > .6) { calidad *= .8; pelo = Math.max(6, pelo - 3); medir(); } else if (fps < 14 && ++lento > 2) apagar(); } } else t0 = 0;
   });
-  return { recorrer: recorrer, girar: function (g, a, d) { giro = g; alza = a || 0; dist = d || 1; vGiro = 0; }, perros: perros, avanzar: dibujar, atendida: function () { return perros.indexOf(atendida); }, pantalla: function (i) { var p = perros[i]; V.set(p.x, p.g.position.y + .42 * p.s, p.z).project(cam); return [(V.x * .5 + .5) * W, (.5 - V.y * .5) * H]; }, estado: function () { return { giro: +giro.toFixed(2), calidad: calidad, pelo: pelo, tri: R.info.render.triangles, llamadas: R.info.render.calls }; } };
+  return { recorrer: recorrer, girar: function (g, a, d) { giro = g; alza = a || 0; dist = d || 1; vGiro = 0; }, perros: perros, avanzar: dibujar, coro: function () { return coro; }, atendida: function () { return perros.indexOf(atendida); }, pantalla: function (i) { var p = perros[i]; V.set(p.x, p.g.position.y + .42 * p.s, p.z).project(cam); return [(V.x * .5 + .5) * W, (.5 - V.y * .5) * H]; }, estado: function () { return { giro: +giro.toFixed(2), calidad: calidad, pelo: pelo, tri: R.info.render.triangles, llamadas: R.info.render.calls }; } };
 };

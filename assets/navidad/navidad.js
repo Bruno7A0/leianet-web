@@ -54,7 +54,7 @@
     if (!reduce && !(navigator.deviceMemory <= 2 && !navigator.brave) && !(navigator.connection && navigator.connection.saveData)) {
       var cargar = function () {
         var V = BASE + '../vendor/';
-        (location.protocol === 'file:' ? [BASE + 'local.js'] : []).concat([V + 'three.r128.min.js', V + 'GLTFLoader.r128.js', V + 'meshopt_decoder.js', BASE + 'perros.js?v=10', BASE + 'escena.js?v=10']).reduce(function (p, src) {
+        (location.protocol === 'file:' ? [BASE + 'local.js'] : []).concat([V + 'three.r128.min.js', V + 'GLTFLoader.r128.js', V + 'meshopt_decoder.js', BASE + 'perros.js?v=10', BASE + 'coro.js?v=11', BASE + 'escena.js?v=11']).reduce(function (p, src) {
           return p.then(function () { return new Promise(function (ok, no) { var sc = el('script'); sc.src = src; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); });
         }, Promise.resolve()).then(function () { return window.NVEscena(w, BASE); }).then(paseo).catch(function (e) { console.warn('Aldea 3D no disponible, queda la imagen:', e); });
       };
@@ -82,7 +82,7 @@
     b.addEventListener('click', entrar); barra.querySelector('button').addEventListener('click', function () { escena.recorrer(false); });
     document.addEventListener('nv-paseo', function (e) {
       barra.hidden = !e.detail; (e.detail ? barra.querySelector('button') : b).focus({ preventScroll: true });
-      Array.from(document.body.children).forEach(function (h) { if (h !== barra && h.id !== 'nv-world' && h.id !== 'nv-fuegos' && h.id !== 'nv-controles' && h.id !== 'nv-acariciar' && h.tagName !== 'SCRIPT') h.inert = e.detail; });
+      Array.from(document.body.children).forEach(function (h) { if (h !== barra && h.id !== 'nv-world' && h.id !== 'nv-fuegos' && h.id !== 'nv-controles' && h.id !== 'nv-acariciar' && h.id !== 'nv-estrella' && h.tagName !== 'SCRIPT') h.inert = e.detail; });
     });
     var cta = document.querySelector('.hero-cta');
     if (cta && !document.querySelector('.code404')) { var c = el('button', 'btn nv-btn-aldea', OJO + 'Recorrer la aldea'); c.type = 'button'; c.addEventListener('click', entrar); cta.appendChild(c); }

@@ -48,7 +48,7 @@ html.nv-girando,html.nv-girando *{cursor:grabbing!important;user-select:none;-we
 html.nv-paseo #nv-world::after{opacity:0!important}
 /* paseo libre */
 html.nv-paseo{overflow:hidden;touch-action:none}
-html.nv-paseo body>:not(#nv-world,#nv-paseo,#nv-fuegos,#nv-controles,script){opacity:0!important;pointer-events:none!important;transition:opacity .5s}
+html.nv-paseo body>:not(#nv-world,#nv-paseo,#nv-fuegos,#nv-controles,#nv-estrella,#nv-acariciar,#nv-mano,script){opacity:0!important;pointer-events:none!important;transition:opacity .5s}
 html.nv-paseo #nv-world .nv-velo{opacity:0!important}html.nv-paseo #nv-recorrer{display:none!important}
 #nv-paseo{position:fixed;z-index:70;left:50%;bottom:24px;translate:-50% 0;display:flex;align-items:center;gap:18px;padding:10px 10px 10px 22px;border-radius:999px;background:rgba(8,18,46,.9);border:1px solid rgba(242,193,78,.45);animation:nv-entra .5s ease-out}
 #nv-paseo[hidden]{display:none}
@@ -291,3 +291,14 @@ html.nv-sobre body{cursor:pointer}
 #nv-mano i:nth-of-type(2){left:-38px;animation-delay:.35s}#nv-mano i:nth-of-type(3){left:22px;animation-delay:.7s}#nv-mano i:nth-of-type(4){left:-22px;animation-delay:1.05s}#nv-mano i:nth-of-type(5){left:8px;animation-delay:1.4s}
 @keyframes nv-caricia{from{transform:translate(-16px,3px) rotate(-14deg)}to{transform:translate(16px,-1px) rotate(10deg)}}
 @keyframes nv-corazon{0%{opacity:0;transform:translateY(8px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translateY(-62px) scale(1.15)}}
+/* la estrella del árbol llama al coro */
+#nv-estrella{position:fixed;z-index:58;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+#nv-estrella[hidden]{display:none}
+#nv-estrella::before{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,140,.5),transparent);animation:nv-llama 2.4s ease-in-out infinite}
+#nv-estrella:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#nv-estrella::after{content:"¡Que canten!";position:absolute;left:50%;top:calc(100% + 4px);translate:-50% 0;padding:6px 14px;border-radius:14px;background:#a50f28;color:#fff;font:600 14px/1.2 var(--body,sans-serif);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+html:not(.nv-paseo) #nv-estrella:is(:hover,:focus-visible)::after{opacity:1}
+@keyframes nv-llama{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.9;transform:scale(1.15)}}
+/* con el coro, la barra se achica para no tapar la fila */
+html.nv-coro #nv-paseo{padding:8px;left:auto;right:20px;translate:none;bottom:auto;top:20px}html.nv-coro #nv-paseo p{display:none}
+@media (max-width:600px){html.nv-coro #nv-paseo{right:14px;top:14px}}
