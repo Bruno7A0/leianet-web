@@ -12,11 +12,11 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
 <link rel="stylesheet" href="assets/mantenimiento-fondo.css">
 <link rel="stylesheet" href="assets/mantenimiento.css?v=3">
-<style>.mnt-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.mnt-game{min-width:0}</style>
+<style>.mnt-games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.mnt-game{min-width:0}.mnt-dogbox{position:relative;display:inline-block;line-height:0}html.navidad .mnt-dogbox::after{content:"";position:absolute;left:10.5%;top:-2%;width:33%;aspect-ratio:220/158;background:url(assets/navidad/gorro.svg) center/contain no-repeat;transform:rotate(-15deg)}html.navidad .mnt-btn{background:linear-gradient(170deg,#e23a52,#b3132b 70%);color:#fff;border-color:rgba(255,217,138,.7)}</style>
 <script src="assets/mantenimiento-fondo.js" defer></script>
 <script src="assets/mantenimiento.js" defer></script>
 <script src="assets/mantenimiento-chat.js?v=3" defer></script>
-<link rel="stylesheet" href="assets/navidad/navidad.css"><script src="assets/navidad/navidad.js" defer></script></head>
+<link rel="stylesheet" href="assets/navidad/navidad.css?v=7"><script src="assets/navidad/navidad.js?v=10" defer></script></head>
 <body>
 <!-- Fondo espacial: mismas capas que el inicio -->
 <div class="grid-overlay"></div><div class="depth-veil"></div>
@@ -42,7 +42,7 @@
     </aside>
     <div class="mnt-content">
       <img class="mnt-logo" src="assets/logo_leianetwork.webp" width="860" height="150" alt="LeiaNETWORK">
-      <img class="mnt-dog" src="assets/leia-sleep.webp" alt="" width="682" height="366" aria-hidden="true">
+      <span class="mnt-dogbox"><img class="mnt-dog" src="assets/leia-sleep.webp" alt="" width="682" height="366" aria-hidden="true"></span>
       <h1>Estamos en mantenimiento</h1>
       <p class="mnt-soon">Volvemos pronto</p>
       <p class="mnt-sub">Por mientras, podés jugar a estos juegos</p>

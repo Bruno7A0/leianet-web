@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="navidad"><!-- tema Navidad 2026: quitar class="navidad" lo apaga entero (menú, clima y texturas) -->
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Network · LeiaNET Edition</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0f0f11">
-<link rel="icon" type="image/png" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" href="../assets/navidad/favicon.png">
 <style>
   /* Tipografías y paleta de leianet.ar (si no se encuentran, caen a fuentes del sistema) */
   @font-face { font-family: "Chakra Petch"; font-weight: 700; font-display: swap; src: url("assets/fonts/chakra-petch-latin-700-normal.woff2") format("woff2"); }
@@ -220,7 +220,7 @@
   #btn-wipe.arm { border-color: #e05050; box-shadow: 0 0 12px rgba(224,80,80,.35); }
   #error { display: none; position: fixed; inset: 0; padding: 40px; background: #300; font-size: 18px; }
 </style>
-<style>canvas{touch-action:none}</style></head>
+<style>canvas{touch-action:none}</style><link rel="stylesheet" href="navidad.css"></head>
 <body>
 <canvas id="game"></canvas>
 <div id="crosshair"></div>
@@ -235,13 +235,13 @@
 <div id="hotbar"></div>
 
 <div id="topbar">
-  <div class="tb-brand"><img src="assets/logo_leianetwork.webp" alt="LeiaNETWORK" onerror="this.remove()"><span class="tb-meta">THE NETWORK · © 2026 LeiaNET</span></div>
+  <div class="tb-brand"><span class="nvlogo"><img src="assets/logo_leianetwork.webp" alt="LeiaNETWORK" onerror="this.remove()"></span><span class="tb-meta">THE NETWORK · © 2026 LeiaNET</span></div>
   <button id="exit" type="button">&larr; Volver a la página</button>
 </div>
 
 <div id="overlay" class="screen">
   <div class="pause-card">
-    <img class="brandlogo" src="assets/logo_leianetwork.webp" alt="LeiaNETWORK" onerror="this.remove()">
+    <span class="nvlogo"><img class="brandlogo" src="assets/logo_leianetwork.webp" alt="LeiaNETWORK" onerror="this.remove()"></span>
     <h1>THE NETWORK</h1>
     <div class="tag">LeiaNET Edition</div>
     <div id="pause-sub">Hacé clic para jugar</div>

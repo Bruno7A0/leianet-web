@@ -24,6 +24,10 @@ html.navidad{
   color-scheme:dark;
 }
 
+/* privacidad y términos tienen modo claro propio: la noche siempre lleva texto claro */
+html.navidad{--bg:#081230!important;--text:#f6f9ff!important;--muted:#c3cfe8!important;--link:#ffd98a!important;--panel:#0f1d44!important;--line:rgba(207,224,255,.22)!important}
+html.navidad #contenido>.wrap{padding-block:26px;border-radius:18px;background:rgba(8,18,48,.88)}
+
 /* ---------- Mundo: cielo, luna, montañas, bosque y aldea ---------- */
 html.navidad body{background:var(--nv-noche)!important;color:var(--text);
   cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Cpath d='M2 2l8 21 3-8.5 8.5-3z' fill='%23f6f9ff' stroke='%23b3132b' stroke-width='1.6' stroke-linejoin='round'/%3E%3Ccircle cx='21' cy='21' r='3' fill='%23f2c14e'/%3E%3C/svg%3E") 2 2,auto}
@@ -32,34 +36,51 @@ html.navidad :is(.nebula,.nebula-mono,.grid-overlay,.depth-veil,.planet-parallax
 html.navidad .starfield{opacity:.55}
 
 #nv-world{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-  background:radial-gradient(70% 45% at 78% 8%,rgba(207,224,255,.16),transparent 70%),
-             radial-gradient(60% 40% at 15% 0%,rgba(95,212,126,.12),transparent 70%),
-             linear-gradient(180deg,#040a1e 0%,#081230 40%,#10214a 75%,#1a2f63 100%)}
-#nv-world svg{position:absolute;left:0;width:100%;display:block}
-#nv-world .nv-moon{position:absolute;top:7vh;right:9vw;width:min(15vw,150px);aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle at 38% 35%,#fffdf3,#f4ecd2 55%,#d9cfae);box-shadow:0 0 60px 18px rgba(255,246,214,.22),0 0 160px 60px rgba(207,224,255,.10)}
-#nv-world .nv-aurora{position:absolute;top:-10vh;left:-10vw;width:120vw;height:45vh;opacity:.35;filter:blur(40px);
-  background:linear-gradient(100deg,transparent 10%,rgba(95,212,126,.6) 30%,transparent 45%,rgba(120,180,255,.45) 60%,transparent 80%);animation:nv-aurora 22s ease-in-out infinite alternate}
-@keyframes nv-aurora{to{transform:translateX(6vw) skewX(-8deg)}}
-#nv-world .nv-l-far{bottom:0;height:46vh}
-#nv-world .nv-l-mid{bottom:0;height:34vh}
-#nv-world .nv-l-near{bottom:0;height:22vh}
-#nv-world .nv-win{animation:nv-flicker 4s infinite}
-#nv-world .nv-win:nth-of-type(3n){animation-delay:1.3s}
-#nv-world .nv-win:nth-of-type(4n){animation-delay:2.6s}
-@keyframes nv-flicker{0%,100%{opacity:1}47%{opacity:1}50%{opacity:.7}53%{opacity:1}}
-#nv-world .nv-twinkle{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff;animation:nv-tw 3s ease-in-out infinite}
-@keyframes nv-tw{50%{opacity:.15;transform:scale(.6)}}
-#nv-world .nv-sleigh{position:absolute;top:10vh;left:-30vw;width:min(34vw,300px);opacity:.85;animation:nv-sleigh 38s linear infinite 6s}
-@keyframes nv-sleigh{0%{transform:translate(0,0)}100%{transform:translate(170vw,-4vh)}}
-html.navidad :is(main,header,footer,section,.wrap,.container){position:relative;z-index:1}
+  background:radial-gradient(45% 45% at 84% 20%,rgba(150,185,255,.20),transparent 70%),linear-gradient(180deg,#030817 0%,#07122f 26%,#10255a 58%,#1b3a7c 100%)}
+/* captura de la aldea 3D: se ve mientras carga y queda si no hay WebGL */
+#nv-world .nv-aldea{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#nv-gl{position:absolute;inset:0;width:100%;height:100%;animation:nv-entra 1.4s ease-out}
+@keyframes nv-entra{from{opacity:0}}
+html.nv-3d body{cursor:grab}html.nv-3d .hero{touch-action:pan-y}
+html.nv-girando,html.nv-girando *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+#nv-world.nv-portada::after{content:"";opacity:var(--portada,1);position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,9,28,.74) 22%,rgba(4,9,28,.45) 42%,transparent 60%)}
+@media (max-aspect-ratio:9/10){#nv-world.nv-portada::after{background:linear-gradient(180deg,rgba(4,9,28,.72) 60%,rgba(4,9,28,.2))}}
+html.nv-paseo #nv-world::after{opacity:0!important}
+/* paseo libre */
+html.nv-paseo{overflow:hidden;touch-action:none}
+html.nv-paseo body>:not(#nv-world,#nv-paseo,#nv-fuegos,#nv-controles,script){opacity:0!important;pointer-events:none!important;transition:opacity .5s}
+html.nv-paseo #nv-world .nv-velo{opacity:0!important}html.nv-paseo #nv-recorrer{display:none!important}
+#nv-paseo{position:fixed;z-index:70;left:50%;bottom:24px;translate:-50% 0;display:flex;align-items:center;gap:18px;padding:10px 10px 10px 22px;border-radius:999px;background:rgba(8,18,46,.9);border:1px solid rgba(242,193,78,.45);animation:nv-entra .5s ease-out}
+#nv-paseo[hidden]{display:none}
+#nv-paseo p{margin:0;font:500 15px/1.35 var(--body,sans-serif);color:#f6f9ff}
+#nv-paseo button{flex:none;min-height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--nv-rojo);color:#fff;font:600 15px/1 var(--body,sans-serif)}
+@media (max-width:600px){#nv-paseo{left:14px;right:14px;translate:none;justify-content:space-between;bottom:84px}html.nv-paseo #nv-controles{bottom:22px!important}}
+.nv-btn-aldea svg{width:18px;height:18px;margin-right:8px;flex:none}
+#nv-world .nv-velo{position:absolute;inset:0;background:#060d26;opacity:0}
+
+/* ---------- Logos: gorro de Papá Noel sobre Leia ---------- */
+html.navidad .nv-logo{position:relative;display:inline-block;line-height:0;flex:none}
+html.navidad .nv-gorro{position:absolute;left:3.17%;top:-23.1%;width:10.61%;aspect-ratio:220/158;pointer-events:none;z-index:2;background:url(gorro.svg) center/contain no-repeat;transform-origin:43% 79%;transform:rotate(-6deg);transition:transform .35s var(--nv-ease)}
+html.navidad .brand:hover .nv-gorro{transform:rotate(-13deg) translateY(-5%)}
+/* sigue la cabeza cuadro a cuadro durante el ladrido (12 cuadros a 24 fps + 60 ms) */
+html.navidad .brand.barking .nv-gorro{animation:nv-ladra .56s step-end}
+@keyframes nv-ladra{0.00%{transform:translate(-0.5%,0%) rotate(-6deg)}7.44%{transform:translate(3%,-1.2%) rotate(-8deg)}14.88%{transform:translate(2.1%,-2.5%) rotate(-10deg)}22.32%{transform:translate(5.7%,-3.7%) rotate(-14deg)}29.76%{transform:translate(10.2%,-3.7%) rotate(-17deg)}37.20%{transform:translate(14.6%,-3.7%) rotate(-18deg)}44.64%{transform:translate(16.4%,-3.7%) rotate(-17deg)}52.08%{transform:translate(17.3%,-5%) rotate(-16deg)}59.52%{transform:translate(18.2%,-3.7%) rotate(-14deg)}66.96%{transform:translate(20.9%,-3.7%) rotate(-13deg)}74.40%{transform:translate(21.8%,-3.7%) rotate(-12deg)}81.85%{transform:translate(22.7%,-3.7%) rotate(-11deg)}}
+html.navidad .brand .nv-kombat{display:block;width:min(300px,92%);margin:22px auto 6px}
+html.navidad .nv-kombat .logo-kombat{width:100%;margin:0}
+html.navidad .nv-kombat .nv-gorro{left:1%;top:-26%;width:21%}
+html.navidad .fbrand img{opacity:1}
+html.navidad .fbrand .nv-logo img{height:30px}
+/* Perra corredora del inicio y del compilador */
+html.navidad .hero-dog{height:104px;margin-top:-34px}
+html.navidad .hd-mover{height:95px}
+html.navidad .hd-sprite{height:95px;background-image:url(perra-corre.webp);background-size:5440px 95px}
+html.navidad:not(.nv-juego) :is(main,header,footer,section,.wrap,.container){position:relative;z-index:1}
 
 /* ---------- Tipografía ---------- */
 html.navidad :is(h1,h2,h3){font-family:var(--display)!important;letter-spacing:.01em;text-wrap:balance}
 html.navidad h1{text-shadow:0 2px 0 rgba(0,0,0,.35),0 0 40px rgba(255,217,138,.18)}
 html.navidad :is(h1,h2) span{color:var(--nv-oro)!important;-webkit-text-fill-color:var(--nv-oro)!important;background:none!important}
-html.navidad h2{display:flex;align-items:center;gap:.5em}
-html.navidad .nv-holly{width:1.15em;height:1.15em;flex:none}
+html.navidad .nv-holly{display:inline-block;width:1.05em;height:1.05em;margin-right:.4em;vertical-align:-.16em}
 html.navidad a{text-underline-offset:3px;text-decoration-color:rgba(242,193,78,.55)}
 html.navidad ::selection{background:var(--nv-rojo);color:#fff}
 html.navidad :is(input,textarea){caret-color:var(--nv-oro)}
@@ -67,54 +88,96 @@ html.navidad :focus-visible{outline:2px solid var(--nv-oro)!important;outline-of
 
 /* ---------- Header: guirnalda de pino, luces y adornos colgantes ---------- */
 html.navidad header{background:var(--header-bg)!important;backdrop-filter:none!important;border-bottom:0!important;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
-.nv-garland{position:absolute;left:0;right:0;bottom:-22px;height:30px;pointer-events:none;z-index:5}
-.nv-garland svg{width:100%;height:100%;display:block;overflow:visible}
-.nv-bulb{transform-box:fill-box;transform-origin:center top;animation:nv-blink 2.4s infinite var(--nv-ease)}
-.nv-bulb:nth-child(4n+2){animation-delay:.6s}.nv-bulb:nth-child(4n+3){animation-delay:1.2s}.nv-bulb:nth-child(4n){animation-delay:1.8s}
-@keyframes nv-blink{0%,100%{opacity:1;filter:drop-shadow(0 0 4px currentColor)}50%{opacity:.35;filter:none}}
+.nv-garland{position:absolute;left:8px;right:8px;top:calc(100% - 17px);height:60px;pointer-events:none;z-index:5;background:url(guirnalda.webp) center top/auto 60px repeat-x;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45))}
+.nv-garland::after{content:"";position:absolute;inset:0;background:inherit;mix-blend-mode:plus-lighter;opacity:0;animation:nv-guir 3.2s ease-in-out infinite}
+@keyframes nv-guir{50%{opacity:.42}}
 
 /* ---------- Hero ---------- */
 html.navidad .hero{position:relative}
-html.navidad .hero .eyebrow{background:rgba(179,19,43,.28)!important;border:1px solid rgba(242,193,78,.4)!important;color:var(--nv-vela)!important}
+html.navidad section.hero{margin-top:18px}
+html.navidad .hero .eyebrow{background:rgba(110,10,25,.72)!important;border:1px solid rgba(242,193,78,.4)!important;color:var(--nv-vela)!important}
+html.navidad .hero .eyebrow{width:fit-content;padding:7px 14px;border-radius:999px}
+html.navidad .hero:not(:has(.hero-cta)) .eyebrow,html.navidad [style*="center"] .eyebrow{margin-inline:auto;justify-self:center}
 html.navidad .hero .eyebrow .dot{background:var(--nv-oro)!important;box-shadow:0 0 10px var(--nv-oro)!important}
-.nv-scene{display:block;width:min(520px,100%);margin:28px auto 0;overflow:visible}
-.nv-scene .nv-tl{animation:nv-blink 2s infinite}
-.nv-scene .nv-tl:nth-of-type(2n){animation-delay:.7s}.nv-scene .nv-tl:nth-of-type(3n){animation-delay:1.4s}
-.nv-scene .nv-smoke{animation:nv-smoke 5s ease-out infinite;transform-box:fill-box}
-@keyframes nv-smoke{from{transform:translateY(0) scale(.6);opacity:.6}to{transform:translateY(-30px) scale(1.4);opacity:0}}
-
+html.navidad .hero .lead{color:#e6edfc!important;text-shadow:0 1px 10px rgba(4,10,31,.8)}
+.nv-scene{position:relative;width:min(430px,100%);aspect-ratio:900/1028;margin:28px auto 0;pointer-events:none}
+@media (min-width:1100px){.nv-scene{position:absolute;z-index:1;margin:0;top:30px;right:clamp(0px,3vw,56px);width:min(38%,452px)}section.hero:has(.nv-scene)>div:first-child{min-height:max(492px,calc(100svh - 176px))}}
+.nv-regalo{position:absolute;padding:0;border:0;border-radius:50%;background:none;pointer-events:auto}
+.nv-regalo:hover{background:radial-gradient(closest-side,rgba(255,217,138,.38),transparent)}
+.nv-papel{position:absolute;width:8px;height:11px;border-radius:1px;z-index:3}
+.nv-sorpresa{position:absolute;left:50%;top:52%;z-index:4;width:max-content;max-width:min(92%,320px);margin:0;padding:14px 20px;translate:-50% 0;border-radius:14px;border:1px solid var(--nv-oro);background:#7d0c1f;color:#fff;font:600 15px/1.4 var(--body,sans-serif);text-align:center;box-shadow:0 20px 40px -14px #000;visibility:hidden}
+.nv-sorpresa.ver{visibility:visible;pointer-events:auto;animation:nv-pop .5s var(--nv-ease)}
+.nv-sorpresa a{color:#ffe3a3}
+/* el vidrio transparente del sitio no se lee sobre la aldea */
+html.navidad :is(.status-card,.quick-nav){background:linear-gradient(170deg,rgba(14,28,66,.95),rgba(8,18,46,.97))!important}
+.nv-destello{position:absolute;inset:0;opacity:0;mix-blend-mode:screen}
 .nv-countdown{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:22px 0 8px}
 .nv-countdown .nv-cd-t{width:100%;font:600 16px/1.2 var(--display);color:var(--nv-vela)}
+.nv-countdown .nv-cd-fiesta{font-size:clamp(22px,3vw,32px);color:var(--nv-oro)}
+.hero .nv-countdown{justify-content:center}
+html.navidad .hero-cta~.nv-countdown{justify-content:flex-start}
+html.navidad [style*="center"] .hero-cta~.nv-countdown{justify-content:center}
 .nv-tag{position:relative;display:grid;place-items:center;min-width:72px;padding:16px 10px 10px;border-radius:6px 6px 12px 12px;
-  background:linear-gradient(170deg,var(--nv-rojo-2),var(--nv-rojo) 60%,var(--nv-rojo-3));color:#fff;
+  background:linear-gradient(170deg,#cf2440,#a51029 55%,#6e0a19);border:1px solid rgba(255,214,140,.55);color:#fff;
   font:700 28px/1 var(--display);font-variant-numeric:tabular-nums;box-shadow:0 10px 22px -8px rgba(110,10,25,.8),inset 0 1px 0 rgba(255,255,255,.25)}
 .nv-tag::before{content:"";position:absolute;top:5px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--nv-noche);box-shadow:0 0 0 2px var(--nv-oro)}
-.nv-tag::after{content:"";position:absolute;inset:auto 0 -1px 0;height:6px;border-radius:0 0 12px 12px;background:repeating-linear-gradient(90deg,var(--nv-nieve) 0 6px,transparent 6px 12px);opacity:.5}
 .nv-tag small{display:block;margin-top:6px;font:500 12px/1 var(--body);color:#ffe3a6}
-.nv-ribbon{position:relative;z-index:2;max-width:1100px;margin:34px auto 6px;padding:14px 18px 16px;border-radius:16px;
-  background:linear-gradient(170deg,var(--nv-pino),var(--nv-pino-2));border:1px solid rgba(242,193,78,.35);box-shadow:0 16px 34px -18px rgba(0,0,0,.8)}
+.nv-ribbon{position:relative;z-index:2;max-width:1100px;margin:58px auto 10px;padding:0 18px}
 .nv-ribbon .nv-countdown{margin:0;justify-content:center}
 .nv-ribbon .nv-countdown .nv-cd-t{text-align:center}
 .nv-ribbon .nv-tag{min-width:58px;font-size:20px}
 
 /* ---------- Secciones: nieve acumulada en el borde ---------- */
 html.navidad section.game,html.navidad section[id]{border-top:0!important}
-html.navidad section.game::before{content:"";position:absolute;left:0;right:0;top:-2px;height:18px;pointer-events:none;opacity:.9;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 18' preserveAspectRatio='none'%3E%3Cpath d='M0 0h240v6c-10 0-12 6-22 6s-12-7-24-7-12 9-24 9-10-6-22-6-14 8-26 8-12-6-24-6-12 7-24 7-12-8-24-8-14 6-26 6S8 6 0 6z' fill='%23eaf1ff'/%3E%3C/svg%3E") top/240px 18px repeat-x}
+html.navidad section.game:is(section,#_)::before{content:"";position:absolute;left:clamp(6px,2vw,24px);right:clamp(6px,2vw,24px);top:0;width:auto;transform:none;height:24px;pointer-events:none;background:url(nieve.webp) 0 0/480px 24px repeat-x;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 5% 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5% 95%,transparent);filter:drop-shadow(0 5px 6px rgba(0,0,0,.4))}
+html.navidad .sec-head h2{font-size:clamp(21px,1.75vw,27px)}
+html.navidad section.game>.sec-head{margin-top:16px}
+html.navidad .sec-head-copy h2{line-height:1.15}
 
 /* ---------- Tarjetas: papel de regalo con nieve y moño ---------- */
 html.navidad .card{position:relative;overflow:visible!important;border:1px solid var(--glass-border)!important;
   background:var(--glass-fill)!important;backdrop-filter:none!important;
   box-shadow:0 14px 30px -16px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.06)!important;
   transition:transform .35s var(--nv-ease),border-color .35s,box-shadow .35s!important}
-html.navidad .card::before{content:"";position:absolute;left:-1px;right:-1px;top:-7px;height:14px;border-radius:12px 12px 0 0;pointer-events:none;z-index:2;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 8C6 2 14 1 22 4s12 6 20 4 12-7 22-6 14 7 24 6 14-6 24-4 8 3 8 3v7H0z' fill='%23f6f9ff'/%3E%3C/svg%3E") top/100% 100% no-repeat;
-  filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+html.navidad .card:is(.card,#_#_)::before{content:"";position:absolute;inset:-9px 3px auto;height:19px;padding:0;border-radius:9px 9px 0 0;pointer-events:none;z-index:2;opacity:1!important;box-shadow:none;image-rendering:auto;background:url(nieve.webp) var(--nv-n,0) 0/380px 19px repeat-x!important;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 14px),transparent);mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 14px),transparent);filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+html.navidad .card:nth-child(3n+2){--nv-n:-130px}html.navidad .card:nth-child(3n){--nv-n:-265px}
 html.navidad .card::after{content:"";position:absolute;top:-14px;right:14px;width:34px;height:26px;pointer-events:none;z-index:3;opacity:0;transform:translateY(6px) scale(.8);
   transition:opacity .35s var(--nv-ease),transform .45s var(--nv-ease);
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 26'%3E%3Cpath d='M17 13C10 2 1 3 3 10s9 5 14 3zM17 13c7-11 16-10 14-3s-9 5-14 3z' fill='%23e23a52' stroke='%236e0a19' stroke-width='1.2'/%3E%3Cpath d='M15 14l-5 11 4-2 2 3zM19 14l5 11-4-2-2 3z' fill='%23b3132b'/%3E%3Ccircle cx='17' cy='13' r='3.2' fill='%23f2c14e'/%3E%3C/svg%3E") center/contain no-repeat}
 html.navidad .card:hover{transform:translateY(-4px)!important;border-color:var(--nv-oro)!important;box-shadow:0 22px 40px -18px rgba(0,0,0,.85),0 0 0 1px rgba(242,193,78,.25),0 10px 40px -10px rgba(242,193,78,.25)!important}
 html.navidad .card:hover::after{opacity:1;transform:none}
+
+/* La aldea pasa por detrás: los paneles de vidrio del sitio necesitan fondo casi opaco */
+html.navidad :is(.status-card,.quick-nav,.modal-box,.panel){background:var(--glass-fill-strong)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-color:var(--glass-border)!important}
+
+/* ---------- Servidores ---------- */
+/* no disponible: sin cintas cruzadas ni cartel encima; estado arriba a la derecha y los datos legibles */
+html.navidad .card.locked{overflow:visible!important;border-color:rgba(226,58,82,.42)!important}
+html.navidad .card.locked .chain-band{display:none}
+html.navidad .card.locked>*:not(.lock-overlay){filter:saturate(.7) opacity(.72)}
+html.navidad .lock-overlay{inset:18px 16px auto auto;display:block}
+html.navidad .lock-badge{flex-direction:row;gap:7px;padding:5px 11px 5px 6px;border-radius:999px;background:#4d0a18;border:1px solid rgba(255,120,140,.55);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html.navidad .lock-icon-wrap{width:20px;height:20px;animation:none;background:none;border:0;color:#ff9dac}
+html.navidad .lock-icon-wrap svg{width:13px;height:13px}
+html.navidad .lock-title{font:600 11px/1 var(--mono,monospace);letter-spacing:.03em;color:#ffdfe4}
+html.navidad .lock-sub{display:none}
+html.navidad .card.locked:not(.card-wide)>.tag{visibility:hidden} /* repite el título: su lugar lo ocupa el estado */
+html.navidad .card.locked:not(.card-wide) .lock-overlay{inset:13px auto auto 15px}
+@media (min-width:881px){
+  html.navidad .hero .status-card{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:0}
+  html.navidad .status-card .status-head{grid-column:1/-1}
+  html.navidad .status-card .status-list{display:block!important;padding:0 14px 12px}
+  html.navidad .status-card .status-list:nth-of-type(2){grid-column:1;grid-row:3}
+  html.navidad .status-card::before{content:"Servidores";grid-column:1;grid-row:2;padding:16px 28px 6px;font:500 12px/1.2 var(--mono,monospace);color:var(--nv-vela)}
+  html.navidad .status-card .status-sublbl{grid-column:2;grid-row:2;margin:0!important;padding:16px 28px 6px;font-size:12px;letter-spacing:0;text-transform:none;color:var(--nv-vela);border-left:1px solid var(--border-soft)}
+  html.navidad .status-card .status-sublbl+.status-list{grid-column:2;grid-row:3;border-left:1px solid var(--border-soft)}
+}
+@media (max-width:880px){html.navidad .status-card .status-sublbl{margin:12px 0 0!important;padding:0 18px;color:var(--nv-vela)}}
+@media (max-width:880px){html.navidad .status-card .status-list{display:block!important}html.navidad .status-pill{white-space:nowrap;flex:none}html.navidad .status-row{display:flex!important;flex-direction:row!important;align-items:center;justify-content:space-between}}
+html.navidad .status-row{padding:12px 14px;border:0;border-bottom:1px solid var(--border-soft);border-radius:0;background:none}
+html.navidad .status-row:last-child{border-bottom:0}
 
 /* ---------- Botones ---------- */
 html.navidad :is(.btn,button[type=submit],.sug-send){border-radius:999px!important;font-weight:600;transition:transform .25s var(--nv-ease),box-shadow .25s,background-color .25s!important}
@@ -155,16 +218,41 @@ html.navidad ::-webkit-scrollbar-track{background:var(--nv-noche)}
 html.navidad ::-webkit-scrollbar-thumb{background:repeating-linear-gradient(45deg,var(--nv-rojo) 0 8px,var(--nv-nieve) 8px 16px);border-radius:8px;border:2px solid var(--nv-noche)}
 
 /* ---------- Nieve, chispas, loader, música ---------- */
-#nv-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9990}
+#nv-snow{position:absolute;inset:0;width:100%;height:100%}
 #nv-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--nv-noche);transition:opacity .6s var(--nv-ease);pointer-events:none}
 #nv-loader svg{width:84px;animation:nv-spin 2.4s var(--nv-ease) infinite}
 #nv-loader.out{opacity:0}
 @keyframes nv-spin{to{transform:rotate(360deg)}}
-#nv-music{position:fixed;left:16px;bottom:16px;z-index:9995;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;
-  background:rgba(8,18,48,.92);border:1px solid rgba(242,193,78,.5);color:var(--nv-nieve);font:600 13px/1 var(--body);box-shadow:0 10px 24px -10px rgba(0,0,0,.8);transition:background .25s}
-#nv-music svg{width:18px;height:18px}
-#nv-music[aria-pressed=true]{background:var(--nv-rojo)}
-#nv-music:hover{border-color:var(--nv-oro)}
+#nv-controles{position:fixed;left:18px;bottom:20px;z-index:68;display:flex;gap:10px;align-items:center}
+body:has(.twitch-chat-toggle) #nv-controles{left:90px;bottom:26px}
+#nv-controles button{display:flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:999px;
+  background:rgba(8,18,48,.94);border:1px solid rgba(242,193,78,.5);color:var(--nv-nieve);font:600 13px/1 var(--body,sans-serif);box-shadow:0 10px 24px -10px rgba(0,0,0,.8);transition:background-color .25s,border-color .25s,transform .25s var(--nv-ease)}
+#nv-controles svg{width:18px;height:18px;flex:none}
+#nv-controles button[aria-pressed=true]{background:var(--nv-rojo)}
+#nv-controles button:hover{border-color:var(--nv-oro);transform:translateY(-2px)}
+#nv-controles button:active{transform:scale(.97)}
+
+/* ---------- Evento del 25 (evento.js) ---------- */
+#nv-fuegos{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9980}
+#nv-fuegos{transition:background-color 1.4s}
+#nv-fuegos.telon{background-color:rgba(4,9,28,.84)}
+#nv-fuegos.fondo{z-index:0}
+#nv-diez{position:fixed;inset:0;z-index:9985;display:grid;place-content:center;justify-items:center;pointer-events:none;color:#fff;background:radial-gradient(closest-side,rgba(6,13,38,.86),rgba(6,13,38,.35))}
+#nv-diez b{font:700 min(46vw,340px)/1 var(--display);color:var(--nv-oro);text-shadow:0 0 70px rgba(242,193,78,.55);font-variant-numeric:lining-nums;animation:nv-diez 1s var(--nv-ease)}
+#nv-diez span{font:600 clamp(18px,3vw,28px)/1.2 var(--display)}
+@keyframes nv-diez{from{transform:scale(1.7);opacity:0}30%{opacity:1}}
+#nv-saludo{margin:auto;width:min(520px,calc(100vw - 32px));padding:0;border:0;background:none;color:var(--nv-nieve);overflow:visible;animation:nv-pop .6s var(--nv-ease)}
+#nv-saludo::backdrop{background:rgba(4,9,28,.78)}
+#nv-saludo .nv-carta{position:relative;margin-top:70px;padding:92px clamp(22px,6vw,46px) 34px;text-align:center;border-radius:22px;border:2px solid var(--nv-oro);
+  background:radial-gradient(120% 80% at 50% 0,#c21a35,#8a0f22 62%,#5a0814);box-shadow:0 40px 90px -30px #000,inset 0 0 0 6px #7d0c1f,inset 0 0 0 7px rgba(242,193,78,.45)}
+#nv-saludo img{position:absolute;left:50%;top:-72px;width:150px;height:150px;translate:-50% 0;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}
+#nv-saludo h2{display:block;margin:0 0 12px;font-size:clamp(32px,8vw,48px);line-height:1.05;color:#ffe3a3}
+#nv-saludo p{margin:0 auto 24px;max-width:36ch;font-size:16px;line-height:1.55;color:#fff1ec}
+#nv-saludo .nv-acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#nv-saludo button{min-height:46px;padding:12px 22px;border-radius:999px;font:700 15px/1 var(--body,sans-serif);border:1px solid rgba(255,227,163,.6);background:transparent;color:#fff;transition:transform .2s var(--nv-ease),background-color .2s}
+#nv-saludo button:hover{transform:translateY(-2px);background:rgba(255,255,255,.12)}
+#nv-saludo button.nv-si{background:var(--nv-oro);color:#3b0711;border-color:#ffe3a3}
+#nv-saludo button.nv-si:hover{background:#ffd98a}
 
 /* ---------- Otros temas desactivados durante las fiestas ---------- */
 html.navidad :is(#theme-cycle,.theme-cycle,.tm-ctl,.tm-mute,.tm-toast,.mx-rain,.px-cv,.df-sky,.df-fx,.df-bird){display:none!important}
@@ -173,17 +261,33 @@ html.navidad :is(#theme-cycle,.theme-cycle,.tm-ctl,.tm-mute,.tm-toast,.mx-rain,.
 html.navidad .code404{display:flex!important;align-items:center;justify-content:center;gap:.1em}
 .nv-404tree{width:.9em;height:1em;display:inline-block}
 
+/* con poco margen lateral, solo el ícono: no tapa el contenido */
+@media (max-width:1599px){
+  #nv-controles button span{display:none}
+  #nv-controles button{padding:0;width:46px;height:46px;justify-content:center}
+}
 @media (max-width:600px){
   .nv-tag{min-width:58px;font-size:22px;padding:14px 8px 9px}
   .nv-countdown{gap:8px}
-  #nv-music span{display:none}
-  #nv-world .nv-moon{width:22vw;top:9vh}
 }
+@media (max-width:880px){body:has(.twitch-chat-toggle) #nv-controles{left:74px;bottom:calc(78px + env(safe-area-inset-bottom))}}
 @media (prefers-reduced-motion:reduce){
   html.navidad *,html.navidad *::before,html.navidad *::after{animation:none!important;transition:none!important}
-  #nv-snow,#nv-world .nv-sleigh{display:none!important}
 }
 
-/* fútbol 3D: el canvas WebGL debe pintarse por encima del mundo navideño (#nv-world, z-index 0) */
-html.navidad canvas#c{position:fixed;inset:0;z-index:1}
-html.navidad #nv-world{display:none}
+/* fútbol 3D y LeiaKombat no crean #nv-world; el canvas va por encima del fondo del body */
+html.navidad body>canvas#c{position:fixed;inset:0;z-index:1}
+
+/* el rótulo de la cuenta cae sobre las casas iluminadas: necesita fondo propio */
+html.navidad .hero .nv-cd-t>span{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(5,12,34,.82)}
+html:not(.nv-3d) :is(#nv-recorrer,.nv-btn-aldea){display:none}
+/* acariciar a las perras */
+html.nv-sobre body{cursor:pointer}
+#nv-acariciar{position:fixed;z-index:60;translate:-50% -100%;min-height:44px;padding:10px 20px;border:1px solid var(--nv-oro);border-radius:22px;background:#a50f28;color:#fff;font:600 15px/1.2 var(--body,sans-serif);white-space:nowrap;cursor:pointer;box-shadow:0 6px 18px rgba(4,8,28,.5);animation:nv-pop .3s var(--nv-ease)}
+#nv-acariciar:hover{background:#c8102e}#nv-acariciar:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#nv-mano{position:fixed;z-index:59;width:0;height:0;pointer-events:none}#nv-acariciar[hidden],#nv-mano[hidden]{display:none}
+#nv-mano>svg{position:absolute;left:-26px;top:-46px;width:52px;filter:drop-shadow(0 3px 5px rgba(4,8,28,.5));animation:nv-caricia .75s ease-in-out infinite alternate}
+#nv-mano i{position:absolute;left:-9px;top:-50px;width:18px;opacity:0;animation:nv-corazon 1.8s ease-out infinite}
+#nv-mano i:nth-of-type(2){left:-38px;animation-delay:.35s}#nv-mano i:nth-of-type(3){left:22px;animation-delay:.7s}#nv-mano i:nth-of-type(4){left:-22px;animation-delay:1.05s}#nv-mano i:nth-of-type(5){left:8px;animation-delay:1.4s}
+@keyframes nv-caricia{from{transform:translate(-16px,3px) rotate(-14deg)}to{transform:translate(16px,-1px) rotate(10deg)}}
+@keyframes nv-corazon{0%{opacity:0;transform:translateY(8px) scale(.5)}25%{opacity:1}100%{opacity:0;transform:translateY(-62px) scale(1.15)}}

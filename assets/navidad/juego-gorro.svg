@@ -1,0 +1,18 @@
+<svg width="220" height="158" xmlns="http://www.w3.org/2000/svg" viewBox="4 0 220 158">
+<defs>
+<path id="c" d="M32 118C36 78 60 24 102 15C148 6 190 34 205 84L184 96C176 76 164 66 150 65C156 82 160 100 162 118Z"/>
+<path id="p" d="M30 106C38 97 48 100 54 99C64 92 74 97 80 96C90 90 100 95 106 95C116 91 126 96 132 97C142 94 152 99 157 102C170 100 180 110 177 121C182 133 172 143 161 141C153 148 143 143 137 143C128 148 117 143 110 143C101 148 90 143 84 143C75 148 64 144 58 144C48 149 38 145 34 142C22 142 15 131 20 122C16 113 22 106 30 106Z"/>
+<path id="o" d="M189 80C195 74 203 76 206 81C214 82 218 90 215 96C219 103 215 111 208 112C205 119 196 120 191 116C183 118 176 113 176 106C170 100 172 91 178 89C179 82 185 79 189 80Z"/>
+</defs>
+<g fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"><use href="#c"/><use href="#p"/><use href="#o"/></g>
+<g fill="#0b0b10" stroke="#0b0b10" stroke-width="8" stroke-linejoin="round"><path d="M150 65L190 90L170 120H158Z"/><use href="#c"/><use href="#p"/><use href="#o"/></g>
+<use href="#c" fill="#dc2039"/>
+<path d="M32 118C35 88 47 58 66 38C58 66 58 92 66 118Z" fill="#94101f"/>
+<path d="M102 15C148 6 190 34 205 84L195 90C184 54 150 24 102 15Z" fill="#a81228"/>
+<path d="M150 65C156 82 160 100 162 118H138C139 96 132 76 116 60C130 57 142 60 150 65Z" fill="#a81228"/>
+<path d="M74 52C81 40 91 33 103 32" fill="none" stroke="#ff8088" stroke-width="7" stroke-linecap="round"/>
+<path d="M151 66C140 58 128 56 115 60" fill="none" stroke="#0b0b10" stroke-width="5" stroke-linecap="round"/>
+<g stroke="#0b0b10" stroke-width="4" stroke-linejoin="round"><use href="#p" fill="#fff"/><use href="#o" fill="#fff"/></g>
+<g fill="#c3cede"><path d="M22 126C34 137 46 129 58 134C72 140 84 130 98 134C112 139 126 130 140 134C152 138 164 133 176 125C179 134 171 141 161 139C153 146 143 141 137 141C128 146 117 141 110 141C101 146 90 141 84 141C75 146 64 142 58 142C48 147 38 143 34 140C25 140 19 133 22 126Z"/>
+<path d="M177 101C185 109 205 109 214 97C216 104 213 109 207 110C204 117 196 118 191 114C184 116 178 111 177 106Z"/></g>
+</svg>

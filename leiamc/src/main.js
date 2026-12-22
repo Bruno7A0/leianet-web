@@ -170,7 +170,7 @@ refreshHearts();
 const armorEl = document.createElement('div');
 armorEl.id = 'armorbar';
 for (let i = 0; i < 10; i++) armorEl.appendChild(document.createElement('span'));
-document.body.appendChild(armorEl);
+document.getElementById('hearts').after(armorEl); // con el resto del HUD, debajo de los menús
 { const st = document.createElement('style');
   st.textContent = `#armorbar { position: fixed; left: calc(50% - 236px); bottom: 92px; display: flex; gap: 2px; pointer-events: none; }
   #armorbar span { width: 18px; height: 18px; font-size: 17px; line-height: 18px; text-align: center; text-shadow: 0 1px 0 #000; }

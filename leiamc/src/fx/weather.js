@@ -4,6 +4,7 @@
 import { CHUNK_HEIGHT } from '../world/constants.js';
 import { IS_OPAQUE } from '../blocks/blocks.js';
 import { TILES } from '../blocks/atlas.js';
+import { NAVIDAD } from '../config.js';
 
 const MAXD = 220;
 const hash = (i, s) => { const x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -28,7 +29,7 @@ export class Weather {
 
   // dt en segundos de juego. cold: el jugador está en un bioma frío (nieva en vez de llover).
   update(dt, cold, sound) {
-    this.snow = cold;
+    this.snow = cold || NAVIDAD;
     if ((this.timer -= dt) <= 0) {
       this.raining = !this.raining;
       if (this.raining) { this.timer = 90 + Math.random() * 150; this.storm = Math.random() < 0.35; this.nextBolt = 6 + Math.random() * 10; }
@@ -59,8 +60,9 @@ export class Weather {
 
   // Agrega las gotas/copos al lote de entidades. `scale`: fracción de partículas según la calidad.
   draw(batch, world, eye, yaw, scale = 1) {
-    if (this.level < 0.03) { this.under = 0; return; }
-    const n = Math.max(20, Math.floor(MAXD * this.level * scale)), snow = this.snow, t = performance.now() / 1000;
+    const level = NAVIDAD ? Math.max(this.level, 0.55) : this.level; // nevada suave constante: solo dibujo, cultivos y cielo usan this.level
+    if (level < 0.03) { this.under = 0; return; }
+    const n = Math.max(20, Math.floor(MAXD * level * scale)), snow = this.snow, t = performance.now() / 1000;
     const Rx = Math.cos(yaw), Rz = -Math.sin(yaw); // derecha de la cámara (las rayitas se ven siempre de frente)
     // refrescar unas pocas columnas por cuadro
     for (let k = 0; k < 24; k++) {

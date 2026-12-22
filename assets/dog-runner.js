@@ -18,8 +18,11 @@
   })();
 
   /* sprite sheet de la perra corriendo (40 cuadros de 200x104, fondo transparente) */
-  var IMG_SHEET = ASSET_PATH + 'dog_run_sheet_v2.webp';
-  var RUN_N = 40, RUN_FW = 200, RUN_FH = 104, RUN_FRAME_MS = 84, JUMP_FRAME = 2;
+  // con el tema Navidad la hoja trae gorro: 36 px más por arriba, mismas patas y misma caja de colisión
+  var NAVIDAD = document.documentElement.classList.contains('navidad');
+  var IMG_SHEET = ASSET_PATH + (NAVIDAD ? 'navidad/perra-corre.webp' : 'dog_run_sheet_v2.webp');
+  var GORRO = NAVIDAD ? 36/104 : 0;
+  var RUN_N = 40, RUN_FW = 200, RUN_FH = NAVIDAD ? 140 : 104, RUN_FRAME_MS = 84, JUMP_FRAME = 2;
   var SND_JUMP = ASSET_PATH + 'saltar.mp3';
   var SND_MUSIC = ASSET_PATH + 'musica.mp3';
 
@@ -68,7 +71,7 @@
         '<div id="dr-msg-layer">' +
           '<div id="dr-countdown" style="display:none"></div>' +
           '<div id="dr-over-card" style="display:none">' +
-            '<img id="dr-sad-dog" alt="Perrito triste" src="' + ASSET_PATH + 'dog_sad.png">' +
+            '<img id="dr-sad-dog" alt="Perrito triste" src="' + ASSET_PATH + (NAVIDAD ? 'navidad/' : '') + 'dog_sad.png">' +
             '<h3>Perdiste</h3>' +
             '<div class="dr-score-big" id="dr-over-score">0</div>' +
             '<div class="dr-score-best" id="dr-over-best">Mejor puntaje: 0</div>' +
@@ -401,10 +404,10 @@
       ctx.save();
       ctx.translate(Math.round(dog.x + dog.w/2), Math.round(dog.y + dog.h/2));
       ctx.rotate(tilt);
-      ctx.drawImage(img, sx, 0, RUN_FW, RUN_FH, -dog.w/2, -dog.h/2, dog.w, dog.h);
+      ctx.drawImage(img, sx, 0, RUN_FW, RUN_FH, -dog.w/2, -dog.h/2 - dog.h*GORRO, dog.w, dog.h*(1+GORRO));
       ctx.restore();
     } else {
-      ctx.drawImage(img, sx, 0, RUN_FW, RUN_FH, Math.round(dog.x), Math.round(dog.y), dog.w, dog.h);
+      ctx.drawImage(img, sx, 0, RUN_FW, RUN_FH, Math.round(dog.x), Math.round(dog.y - dog.h*GORRO), dog.w, dog.h*(1+GORRO));
     }
   }
 

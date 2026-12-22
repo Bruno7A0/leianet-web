@@ -1,5 +1,6 @@
 // Texture atlas generado por código (sin archivos de imagen).
 // 16x16 tiles de 16x16 px => 256x256 RGBA. Devuelve un Uint8Array listo para subir a la GPU.
+import { NAVIDAD } from '../config.js';
 import { hash3 } from '../utils/random.js';
 
 export const TILE_PX = 16;
@@ -161,6 +162,12 @@ Object.assign(painters, {
     return vary(d < 2.5 ? [86, 170, 90] : [60, 146, 64], h(x, y, 66), 0.08);
   },
 });
+if (NAVIDAD) { // pasto y copas nevados, con el verde asomando para no confundirlos con el bloque de nieve
+  const pasto = painters[TILES.GRASS_TOP], hojas = painters[TILES.LEAVES];
+  painters[TILES.GRASS_TOP] = (x, y) => (h(x >> 1, y >> 1, 71) < 0.16 ? pasto(x, y) : vary([226, 235, 246], h(x, y, 72), 0.05));
+  painters[TILES.GRASS_SIDE] = painters[TILES.SNOW_SIDE];
+  painters[TILES.LEAVES] = (x, y) => { const c = hojas(x, y); return c[3] && h(x >> 1, y >> 1, 73) < 0.42 ? vary([222, 232, 244], h(x, y, 74), 0.06) : c; };
+}
 for (let s = 0; s < 10; s++) {
   painters[TILES.CRACK0 + s] = (x, y) => {
     const t = (s + 1) / 10;

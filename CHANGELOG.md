@@ -1,3 +1,19 @@
+## 2026-12-22 · Navidad 2.0 y evento del 25
+- **Aldea 3D** (`assets/navidad/escena.js`, three.js r128): plaza con casas, iglesia, bosque y montañas en 360°. La cámara gira con el mouse (y arrastrando) y recorre la plaza al bajar la página y el botón "Recorrer la aldea" la deja libre (rueda o pellizco para acercar, flechas, Escape para salir).
+- **Border collies** (`perros.js`, `perro.glb`): quince en PC y ocho en celular, con esqueleto, pelo por capas y diecinueve animaciones; algunos con buzo tejido, bufanda, gorro o cuernitos. Cada uno decide solo qué hacer.
+- **Acariciar**: al pasar el mouse (o tocar) un perro se sienta, mira y aparece el botón; al tocarlo ladra y se deja acariciar.
+- **Abrir con doble clic**: el navegador bloquea los modelos en `file://`; para eso está `assets/navidad/local.js` (lo genera `arte-navidad/local.py`, no se publica).
+- **Detector de rendimiento**: la aldea espera a que termine de medir, y su resultado automático ya no la apaga; el botón del rayo la apaga y la prende.
+- **Regalos**: están en la escena y se abren con un clic. Tres villancicos.
+- **Respaldo**: sin WebGL, con equipo lento, ahorro de datos o movimiento reducido queda `aldea.webp`, captura de la misma escena. Si la placa no llega, primero baja resolución y pelo, y al final vuelve a la imagen.
+- **Fuentes** de los modelos y la luz: carpeta `arte-navidad` (fuera de este repo), scripts de Blender y `exportar.sh`.
+- **Servidores**: sin cintas cruzadas; "No disponible" es una etiqueta y los datos se leen. Estado del inicio en dos columnas (Servidores y Backends).
+- **Logos con gorro**: encabezado, pie, favicon, LeiaKombat, ladrido y perra corredora. Imágenes nuevas en `assets/navidad/`; las originales no se tocaron.
+- **Evento del 25** (`assets/navidad/evento.js`, se carga solo ese día, hora local): últimos 10 segundos en grande, saludo, fuegos artificiales y final con drones (cara de Leia y "¡Feliz Navidad!"). Para probarlo: `?navidad=2026-12-24T23:59:45` en la URL.
+- **Juegos**: LeiaRUN y los carteles de Fútbol 3D con la perra con gorro; The Network con menú navideño, nieve y árboles nevados (solo visual: no cambia el mundo ni el online).
+- **Arreglos del tema anterior**: el fondo estaba oculto en todas las páginas, las herramientas perdían su título, el menú de LeiaKombat quedaba corrido y `privacidad`/`terminos` no se leían con el sistema en modo claro.
+- **Apagarlo**: quitar los dos tags `navidad.*` de cada HTML y, en `leiamc/index.html`, `class="navidad"` y el favicon.
+
 ## 2026-10-21 · Nueva utilidad: Precio en pesos
 - **Precio en pesos** (`precios-pesos.html`, `assets/precios-pesos.css|js`): precio en US$ + plataforma (Steam, Epic, PlayStation, Xbox, Nintendo, suscripciones) + método de pago (tarjeta en pesos, dólar MEP, cripto, blue) = total en pesos con IVA 21 %, percepción de Ganancias (solo servicios, no videojuegos) y otros impuestos editables. Compara métodos y marca el más barato. Cotizaciones en vivo de dolarapi.com con cache de 15 min en `sessionStorage` y referencia fija del 21/10/2026 si falla. Elecciones en `localStorage`. Tarjeta en Utilidades (index y utilidades.html), sitemap y llms.txt.
 

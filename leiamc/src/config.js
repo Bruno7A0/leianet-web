@@ -1,4 +1,6 @@
 // Configuración global del juego. Todo lo "configurable" vive aquí.
+// Tema Navidad: solo cambia dibujos (texturas y copos), nunca el mundo ni lo que se guarda o se manda online.
+export const NAVIDAD = globalThis.document?.documentElement.classList.contains('navidad') ?? false;
 export const CONFIG = {
   seed: 'voxelia',
   worldChunks: 32,       // mundo de N x N chunks (512 x 512 bloques); se genera y descarga por tramos alrededor del jugador
